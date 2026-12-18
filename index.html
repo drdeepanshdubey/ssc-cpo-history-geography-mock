@@ -1,296 +1,273 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1b3a6b"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2f4f6f"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest-cpo.json"><link rel="icon" href="icon-192.png">
 <title>SSC CPO History + Geography CBT Mock</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef1f6;color:#1d2433;font-size:15px}
-header{background:#1b3a6b;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:5}
-header b{font-size:16px}.timer{background:#fff;color:#1b3a6b;padding:6px 10px;border-radius:6px;font-weight:bold;font-variant-numeric:tabular-nums}
-.wrap{max-width:1100px;margin:0 auto;padding:12px}
-.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:12px}
-.btn{border:0;border-radius:6px;padding:10px 14px;font-size:14px;cursor:pointer;background:#1b3a6b;color:#fff;margin:4px 4px 4px 0}
-.btn.alt{background:#fff;color:#1b3a6b;border:1px solid #1b3a6b}.btn.warn{background:#8a3ffc}.btn.red{background:#c62828}.btn.grn{background:#2e7d32}
-.btn:disabled{opacity:.45;cursor:default}
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:800px){.grid{grid-template-columns:1fr 1fr}.exam{grid-template-columns:1fr 250px!important}}
-.exam{display:grid;grid-template-columns:1fr;gap:12px}
-.set{border:1px solid #cfd6e4;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
-.set h3{margin:0}.note{font-size:13px;color:#56607a}
-.qhead{display:flex;justify-content:space-between;font-size:13px;color:#56607a;margin-bottom:8px;flex-wrap:wrap;gap:4px}
-.qtext{font-size:16px;line-height:1.5;margin:6px 0 14px}
-.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid #cfd6e4;border-radius:8px;padding:10px;margin:7px 0;cursor:pointer}
-.opt.sel{border-color:#1b3a6b;background:#e8f0ff}.opt input{margin-top:3px}.opt .l{font-weight:bold;min-width:20px}
-.opt.right{border-color:#2e7d32;background:#e7f6e9}.opt.wrong{border-color:#c62828;background:#fdecec}.opt.lock{cursor:default}
-.pal{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.pal button{border:0;border-radius:5px;padding:7px 0;font-size:12px;cursor:pointer;background:#d9dee9;color:#1d2433}
-.pal button.ans{background:#2e7d32;color:#fff}.pal button.mk{background:#8a3ffc;color:#fff}.pal button.amk{background:#8a3ffc;color:#fff;box-shadow:inset 0 0 0 3px #2e7d32}
-.pal button.cur{outline:3px solid #ff9800}.pal button.nv{background:#fff;border:1px solid #b8c0d2;color:#56607a}
-.legend{font-size:12px;color:#56607a;margin:8px 0;line-height:1.7}
-.sec{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.sec button{border:1px solid #1b3a6b;background:#fff;color:#1b3a6b;border-radius:14px;padding:5px 12px;cursor:pointer;font-size:13px}
-.rules li{margin:6px 0}
-.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;margin-left:6px}
-.tag.lec{background:#e3f4e5;color:#1e6b28}.tag.kn{background:#fff3da;color:#8a5a00}.tag.pen{background:#eee;color:#555}
+:root{--ink:#1d2433;--line:#cfd6e4;--card:#fff;--acc:#1f77c8;--bg:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+#app{max-width:1060px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+h1{font-size:1.3rem;margin:4px 0 8px}h2{font-size:1.05rem;margin:4px 0 8px}
+.m{color:#56607a;font-size:.88rem;margin:4px 0}.ok{color:#1e7a36;font-weight:bold}.bad{color:#c62828;font-weight:bold}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;border:1px solid #1f77c8;background:#fff;color:#1f77c8;border-radius:6px;padding:9px 14px;cursor:pointer}
+button.pri{background:var(--acc);color:#fff}button.sv{background:var(--acc);color:#fff}button.grn{background:#2e7d32;color:#fff;border-color:#2e7d32}button.red{background:#c62828;color:#fff;border-color:#c62828}button.warn{background:#6b4a9e;color:#fff;border-color:#6b4a9e}
+button:disabled{opacity:.45;cursor:default}
+input[type=text]{font:inherit;padding:9px;border:1px solid var(--line);border-radius:6px;width:100%;max-width:340px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid #e2e6ee;padding:6px;text-align:left}tr.clk{cursor:pointer}tr.clk:hover{background:#f2f5fb}
+.tag{display:inline-block;font-size:.72rem;padding:2px 7px;border-radius:10px;margin-left:6px}.tag.lec{background:#e3f4e5;color:#1e6b28}.tag.kn{background:#fff3da;color:#8a5a00}.tag.pen{background:#eee;color:#555}
+.rev{border-left:4px solid var(--line);padding:8px 12px;margin:10px 0}.rev.ok{border-color:#2e7d32}.rev.bad{border-color:#c62828}.rev.skip{border-color:#8a8a8a}
+.opt{display:flex;gap:8px;padding:6px;border:1px solid var(--line);border-radius:6px;margin:5px 0}.opt.right{border-color:#2e7d32;background:#e7f6e9}.opt.wrong{border-color:#c62828;background:#fdecec}
 .fb{padding:8px 12px;border-radius:6px;margin:8px 0;font-weight:bold}.fb.ok{background:#e7f6e9;color:#1e6b28}.fb.bad{background:#fdecec;color:#c62828}.fb.none{background:#eee;color:#555}
-.rev{border-left:4px solid #cfd6e4;padding:8px 12px;margin:10px 0}.rev.ok{border-color:#2e7d32}.rev.bad{border-color:#c62828}.rev.skip{border-color:#8a8a8a}
-table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #e2e6ee;padding:6px;text-align:left}
-tr.clk{cursor:pointer}tr.clk:hover{background:#f2f5fb}
-input[type=text]{padding:8px;border:1px solid #b8c0d2;border-radius:6px;font-size:14px;width:100%;max-width:320px}
-.big{font-size:28px;font-weight:bold}.hide{display:none!important}
+body.cbt{background:#fff}body.cbt #app{max-width:1060px;padding:0 0 110px}
+.hd{background:#2f4f6f;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #ccc;padding:6px 10px;position:sticky;top:0;background:#fff;z-index:3}
+.tab{background:var(--acc);color:#fff;padding:6px 10px;border-radius:3px;font-size:.88rem}
+.wrap{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:800px){.wrap{grid-template-columns:1fr 290px}}
+.qh{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #ccc;font-weight:700;font-size:.9rem}
+.qb{padding:12px}.rad{display:flex;gap:10px;padding:10px 4px;cursor:pointer;align-items:flex-start}.rad input{width:20px;height:20px;margin:1px 0 0;flex:none}
+.side{background:#e8f4fc;border:1px solid #cfe0ec;padding:10px}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.78rem;margin-bottom:10px;align-items:center}
+.k{display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;border:1px solid #999;background:#eee;color:#111;border-radius:4px;margin-right:5px;padding:0;position:relative}
+.k.a{background:#2e9e45;color:#fff;border-color:#2e9e45;border-radius:4px 4px 14px 14px}
+.k.n{background:#d9452f;color:#fff;border-color:#d9452f;border-radius:14px 14px 4px 4px}
+.k.r,.k.ra{background:#6b4a9e;color:#fff;border-color:#6b4a9e;border-radius:50%}
+.k.ra::after{content:'';position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#2e9e45}
+.k.cur{outline:3px solid var(--acc)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}.pg .k{width:100%;height:36px;margin:0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ccc;padding:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:space-between;z-index:4}
+body.cbt .bar button{font-size:.88rem;color:#111;border-color:#b8c4d0}body.cbt .bar button.sv{background:var(--acc);color:#fff;border-color:var(--acc)}
+body.cbt .bar button.grn{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.sm th,.sm td{text-align:center;border:1px solid #ccc}
 </style></head><body>
-<header><b>SSC CPO 2026 · History & Geography · CBT Mock</b><span class="timer" id="clock"></span></header>
-<div class="wrap">
-
-<!-- HOME -->
-<section id="home">
-<div class="card">
-<h2 style="margin-top:0">Candidate</h2>
-<input type="text" id="cname" placeholder="Candidate name" onchange="saveName()">
-<p class="note">Name shows on result. Sync code below restores your history on another device.</p>
-<div id="sync-box"></div>
-</div>
-<div class="card">
-<h2 style="margin-top:0">Choose a test</h2>
-<div id="resume"></div>
-<div class="grid" id="sets"></div>
-</div>
-<div class="card"><h3 style="margin-top:0">Attempt history</h3><p class="note">Tap a row to open its review.</p><div id="hist"></div></div>
-<div class="card"><h3 style="margin-top:0">Test instructions</h3>
-<ul class="rules">
-<li>Each question has 4 options. One is correct.</li>
-<li>Marks: <b>+2</b> correct, <b>-0.50</b> wrong, <b>0</b> skipped.</li>
-<li>Time limit shown on the timer. Test auto-submits at zero.</li>
-<li>Buttons: <b>Previous</b>, <b>Save &amp; Next</b>, <b>Mark for Review &amp; Next</b>, <b>Clear Response</b>. Palette jumps to any question.</li>
-<li>Palette: green = answered, purple = marked for review, purple with green ring = answered and marked, white = visited not answered, grey = not visited.</li>
-<li>Practice tests have a <b>Check Answer</b> button: feedback right after each question, options lock.</li>
-<li>A test in progress is saved on this device; reopen the page to resume.</li>
-</ul>
-<p class="note">Unofficial practice mock built from the Parmar SSC CPO question set and lecture. Not affiliated with SSC. Keys tagged "general knowledge" are unverified; "pending" keys are not scored.</p>
-</div>
-</section>
-
-<!-- EXAM -->
-<section id="exam" class="hide">
-<div class="sec" id="secTabs"></div>
-<div class="exam">
-  <div class="card">
-    <div class="qhead"><span id="qno"></span><span id="qsec"></span></div>
-    <div class="qtext" id="qtext"></div>
-    <div id="opts"></div>
-    <div id="fb"></div>
-    <div style="margin-top:12px">
-      <button class="btn alt" onclick="prevQ()">Previous</button>
-      <button class="btn alt" onclick="clearResp()">Clear Response</button>
-      <button class="btn warn" onclick="markNext()">Mark for Review &amp; Next</button>
-      <button class="btn" onclick="nextQ()">Save &amp; Next</button>
-      <button class="btn grn hide" id="chk" onclick="checkAns()">Check Answer</button>
-    </div>
-    <div style="margin-top:10px"><button class="btn red" onclick="confirmSubmit()">Submit test</button>
-    <button class="btn alt" onclick="exitHome()">Save &amp; exit</button></div>
-  </div>
-  <div class="card">
-    <div class="pal" id="pal"></div>
-    <div class="legend" id="counts"></div>
-  </div>
-</div>
-</section>
-
-<!-- RESULT -->
-<section id="result" class="hide">
-<div class="card" id="summary"></div>
-<div class="card"><h3 style="margin-top:0">Question-wise review</h3><div id="review"></div></div>
-<button class="btn" onclick="exitHome()">Back to home</button>
-<button class="btn warn" id="wrongmock" onclick="wrongMock()">Mock of this attempt's wrong + skipped</button>
-</section>
-</div>
-
+<div id="app"></div>
 <script>
 const Q = [{"id": 1, "sec": "History", "q": "The Indus Valley Civilization was discovered in the year:", "opts": ["1921", "1935", "1901", "1919"], "key": 0, "src": "knowledge", "exp": "Harappa was excavated in 1921 (Daya Ram Sahni), which is when the civilisation was discovered."}, {"id": 2, "sec": "History", "q": "Which material was commonly used for making Harappan seals?", "opts": ["Bronze and copper alloy", "Stone and ivory", "Steatite and faience", "Gold and silver"], "key": 2, "src": "knowledge", "exp": "Harappan seals were mostly made of steatite (soapstone) and faience."}, {"id": 3, "sec": "History", "q": "Which of the following sites is known for the discovery of a dockyard?", "opts": ["Harappa", "Lothal", "Kalibangan", "Mohenjo-Daro"], "key": 1, "src": "lecture", "exp": "Lothal (Gujarat) has the dockyard; the lecture confirms option B."}, {"id": 4, "sec": "History", "q": "The Rig Veda consists of:", "opts": ["Ritualistic formulas", "Hymns in praise of deities", "Treatises on ancient Indian law", "Philosophical discussions"], "key": 1, "src": "knowledge", "exp": "The Rig Veda is a collection of hymns praising deities."}, {"id": 5, "sec": "History", "q": "Which of the following is NOT true about the Political Organisation of the Early Vedic Period?", "opts": ["A group of villages constituted a larger unit called Sabha.", "The leader of a grama was known as the gramani.", "The General assembly of people was called Samiti.", "The Head of the kingdom was called Rajan."], "key": 0, "src": "knowledge", "exp": "Vish, not Sabha, was the group-of-villages unit. Sabha was an assembly; gramani headed a village; Samiti was the general assembly; rajan was the king."}, {"id": 6, "sec": "History", "q": "Which of the following best describes the principal subject matter of the Aranyakas?", "opts": ["Urban administration and civic life", "Forest teachings, ritual symbolism, and philosophical reflection", "Warfare, military tactics, and strategic planning", "Trade, commerce, and economic activities"], "key": 1, "src": "lecture", "exp": "Aranyakas deal with forest teachings, ritual symbolism and philosophical reflection."}, {"id": 7, "sec": "History", "q": "How did Jainism view the varna system and the possibility of social mobility?", "opts": ["It rejected varna completely and promoted only royal authority.", "It accepted varnas but stressed that spiritual progress depends on conduct, not birth.", "Active rejection of gods altered classes.", "Animal rituals fixed your social placement."], "key": 1, "src": "knowledge", "exp": "Jainism accepted varna but held that spiritual status depends on conduct, not birth."}, {"id": 8, "sec": "History", "q": "What was the capital of the Magadha kingdom under Bimbisara?", "opts": ["Pataliputra", "Rajagriha (Rajgir)", "Vaishali", "Champa"], "key": 1, "src": "lecture", "exp": "Bimbisara ruled from Rajagriha; his son Ajatashatru later shifted the capital to Pataliputra."}, {"id": 9, "sec": "History", "q": "Who was the founder of the Satavahana Dynasty?", "opts": ["Gautamiputra Satakarni", "Simuka", "Vashishtaputra Pulamayi", "Krishna"], "key": 1, "src": "lecture", "exp": "Simuka founded the Satavahana dynasty (lecture confirms option B)."}, {"id": 10, "sec": "History", "q": "The 'Qutb Minar' in Delhi was primarily completed by which of the following rulers?", "opts": ["Qutb al-Din Aibak", "Iltutmish", "Firoz Shah Tughlaq", "Alauddin Khalji"], "key": 1, "src": "knowledge", "exp": "Qutb Minar was completed by Iltutmish."}, {"id": 11, "sec": "History", "q": "Who was the reigning monarch of Devagiri at the time of Alauddin Khalji’s invasion?", "opts": ["Ramachandra Dev", "Prataprudra Dev", "Malik Kafur", "Rana Ratan Singh"], "key": 0, "src": "knowledge", "exp": "Ramachandra Dev was the Yadava ruler of Devagiri when Alauddin Khalji invaded."}, {"id": 12, "sec": "History", "q": "Which of the following works by Amir Khusrau provides a contemporary account of the conquests of Alauddin Khalji?", "opts": ["Tughlaq Nama", "Khaza'in-ul-Futuh", "Nuh Sipihr", "Miftah-ul-Futuh"], "key": 1, "src": "lecture", "exp": "Khaza'in-ul-Futuh by Amir Khusrau is the contemporary account of Alauddin Khalji's conquests."}, {"id": 13, "sec": "History", "q": "Who among the following established the Bahmani Kingdom in 1347 AD?", "opts": ["Alauddin Hasan Gangu", "Zafar Khan", "Yusuf Adil Shah", "Malik Ambar"], "key": 0, "src": "lecture", "exp": "Alauddin Hasan Gangu (Bahman Shah) founded the Bahmani kingdom in 1347."}, {"id": 14, "sec": "History", "q": "Sher Shah Suri's administrative reforms included the introduction of a new currency known as:", "opts": ["Tanka", "Jital", "Rupiya", "Mohur"], "key": 2, "src": "lecture", "exp": "Sher Shah introduced the silver rupiya."}, {"id": 15, "sec": "History", "q": "The Mansabdari system, a unique administrative system of the Mughals, primarily dealt with:", "opts": ["Land revenue assessment", "Military and civil administration", "Judicial reforms", "Religious endowments"], "key": 1, "src": "knowledge", "exp": "Mansabdari was the Mughal system of military and civil rank."}, {"id": 16, "sec": "History", "q": "Which celebrated object commissioned during Shah Jahan’s reign is regarded as one of the finest examples of Mughal metalwork?", "opts": ["The Iron Pillar of Delhi", "The Golden Gates of Lahore", "The Peacock Throne", "The Nalanda Bronze Buddha"], "key": 2, "src": "knowledge", "exp": "The Peacock Throne was commissioned by Shah Jahan. The other options are not Mughal metalwork of his reign."}, {"id": 17, "sec": "History", "q": "Which Maratha leader is described as the greatest of all the Peshwas?", "opts": ["Bajirao II", "Bajirao I", "Balaji Vishwanath", "Raghunathrao"], "key": 1, "src": "knowledge", "exp": "Bajirao I is generally regarded as the greatest Peshwa."}, {"id": 18, "sec": "History", "q": "Who led the Barabhai regency during the early phase after Madhavrao’s death?", "opts": ["Nana Phadnavis", "Mahadji Sindhia", "Raghunathrao", "Arthur Wellesley"], "key": 0, "src": "lecture", "exp": "Nana Phadnavis led the Barbhai (Baarbhai) regency after Madhavrao's death."}, {"id": 19, "sec": "History", "q": "Which of the following districts was not ceded by Mir Kasim to the East India Company under the agreement of 1760?", "opts": ["Burdwan", "Midnapur", "Giria", "Chittagong"], "key": 2, "src": "lecture", "exp": "Mir Kasim ceded Burdwan, Midnapur and Chittagong but not Giria (lecture confirms option C)."}, {"id": 20, "sec": "History", "q": "Who was appointed deputy diwan for Bihar under the Dual Government system?", "opts": ["Raja Sitab Roy", "Mohammad Reza Khan", "Jagat Seth", "Mir Jafar"], "key": 0, "src": "lecture", "exp": "Raja Sitab Rai was made deputy diwan of Bihar under Dual Government."}, {"id": 21, "sec": "History", "q": "Which treaty ended the First Anglo-Mysore War and was described as ‘humiliating’ for the English?", "opts": ["Treaty of Mangalore", "Treaty of Seringapatam", "Treaty of Madras", "Treaty of Allahabad"], "key": 2, "src": "lecture", "exp": "Treaty of Madras (1769) ended the First Anglo-Mysore War and was humiliating for the English."}, {"id": 22, "sec": "History", "q": "What immediate event is presented as the spark for the First Anglo-Sikh War?", "opts": ["Annexation of Awadh", "Sikh army crossing the Sutlej", "Death of Ranjit Singh", "Treaty of Gandamak"], "key": 1, "src": "knowledge", "exp": "The Sikh army crossing the Sutlej in December 1845 sparked the First Anglo-Sikh War."}, {"id": 23, "sec": "History", "q": "Which of the following was a key recommendation of Wood’s Despatch regarding the medium of instruction in India?", "opts": ["English medium at all stages", "Vernacular languages at primary level", "Classical languages for higher learning", "Foreign languages for legal studies"], "key": 1, "src": "knowledge", "exp": "Wood's Despatch (1854) recommended vernacular languages for primary education, with English for higher studies."}, {"id": 24, "sec": "History", "q": "Wood’s Despatch led to the establishment of universities in 1857 at which three locations?", "opts": ["Delhi, Lahore, and Agra", "Calcutta, Bombay, and Madras", "Allahabad, Banaras, and Aligarh", "Lucknow, Patna, and Nagpur"], "key": 1, "src": "knowledge", "exp": "Universities were set up in 1857 at Calcutta, Bombay and Madras."}, {"id": 25, "sec": "History", "q": "Who was primarily responsible for the efforts leading to the 'Age of Consent Act, 1891', which raised the marriageable age for girls from 10 to 12 years?", "opts": ["Behramji Merwanji Malabari", "Bal Gangadhar Tilak", "Gopal Krishna Gokhale", "Dadabhai Naoroji"], "key": 0, "src": "knowledge", "exp": "Behramji Malabari campaigned for the Age of Consent Act (1891)."}, {"id": 26, "sec": "History", "q": "How were “Tribal areas” defined under the Government of India Act, 1935?", "opts": ["Areas under princely rule of state", "Territories within British India", "Frontier areas outside British India", "Areas under provincial councils"], "key": 2, "src": "lecture", "exp": "Under the Government of India Act 1935, tribal (frontier) areas were the ones outside British India (lecture confirms option C)."}, {"id": 27, "sec": "Geography", "q": "Which of the following is the largest natural satellite in our solar system, even surpassing the planet Mercury in size?", "opts": ["Titan", "Ganymede", "Callisto", "Triton"], "key": 1, "src": "knowledge", "exp": "Ganymede (Jupiter's moon) is the largest natural satellite, bigger than Mercury."}, {"id": 28, "sec": "Geography", "q": "A planet passing in front of its star causes the star’s observed brightness to decrease by 4%. Assuming a complete transit and ignoring limb darkening, what is the ratio of the planet’s radius to the star’s radius?", "opts": ["0.2", "0.3", "0.4", "0.8"], "key": 0, "src": "lecture", "exp": "Transit depth = (Rp/Rs)^2 = 0.04, so Rp/Rs = 0.2 (lecture: 'simple hai, 0.2')."}, {"id": 29, "sec": "Geography", "q": "Which of the following has the highest Albedo on Earth?", "opts": ["Tropical Rainforests", "Dark Basaltic Rocks", "Fresh Snow", "Ocean Surface"], "key": 2, "src": "knowledge", "exp": "Fresh snow reflects the most sunlight, with albedo around 80-90%."}, {"id": 30, "sec": "Geography", "q": "Which of the following statements about the 'Ionosphere' is correct?", "opts": ["It is the coldest layer of the atmosphere.", "It reflects low-frequency radio waves.", "It is part of the Stratosphere.", "Its temperature decreases rapidly with height here."], "key": 1, "src": "knowledge", "exp": "The ionosphere is ionised, so it reflects low-frequency radio waves."}, {"id": 31, "sec": "Geography", "q": "Which atmospheric component causes the formation of a bright halo around the Sun?", "opts": ["Water droplets in low-level Stratus clouds", "Dust particles in the lower Troposphere", "Ice crystals in high-level Cirrus clouds", "Refracted sunlight through the Mesosphere"], "key": 2, "src": "knowledge", "exp": "A bright halo around the Sun is caused by ice crystals in high clouds such as cirrus."}, {"id": 32, "sec": "Geography", "q": "Which is the correct pair of atmospheric phenomena and their location?", "opts": ["Aurora Borealis - Equatorial zone", "Aurora Australis - Southern polar region", "Airglow - Polar climate zones", "Monsoon winds - Oceanic deep trenches"], "key": 1, "src": "knowledge", "exp": "Aurora Australis occurs in the southern polar region."}, {"id": 33, "sec": "Geography", "q": "The syntaxial bend in the eastern Himalayas is marked by:", "opts": ["Karakoram Pass", "Shipki La", "Namcha Barwa", "Nanga Parbat"], "key": 2, "src": "knowledge", "exp": "Namcha Barwa marks the syntaxial bend in the eastern Himalayas."}, {"id": 34, "sec": "Geography", "q": "Which pass connects the city of Srinagar to Leh?", "opts": ["Nathu La", "Jelep La", "Zoji La", "Shipki La"], "key": 2, "src": "knowledge", "exp": "The Zoji La pass connects Srinagar to Leh on NH-1."}, {"id": 35, "sec": "Geography", "q": "Which of the following states are covered by the Western Ghats? 1. Kerala | 2. Karnataka | 3. Goa | 4. Maharashtra | 5. Gujarat | 6. Tamil Nadu", "opts": ["1, 2, 3, and 4 only", "1, 2, 4, 5, and 6 only", "1, 2, 3, and 6 only", "All of these"], "key": 3, "src": "lecture", "exp": "The Western Ghats cover six states: Gujarat, Maharashtra, Goa, Karnataka, Kerala and Tamil Nadu. Lecture confirms all of these."}, {"id": 36, "sec": "Geography", "q": "Consider the following statements about the Sundarban delta: 1. The Sundarban delta is a featureless plain, formed by the northern rivers, with an average elevation of 50-150 meters. 2. The Majuli island is the largest riverine island located in the Sundarban delta. Which of the statements given is/are CORRECT?", "opts": ["Both 1 and 2", "1 only", "2 only", "Neither 1 nor 2"], "key": 3, "src": "knowledge", "exp": "Statement 1 is wrong (the Sundarban delta is a flat plain at low elevation). Statement 2 is wrong (Majuli is in the Brahmaputra, not the Sundarban)."}, {"id": 37, "sec": "Geography", "q": "Barren Island, India's only active volcano, is situated in:", "opts": ["Car Nicobar", "Little Andaman region", "Lakshadweep", "Great Nicobar"], "key": 1, "src": "knowledge", "exp": "Barren Island lies in the Andaman Sea between Middle and South Andaman. Lecture says option B is the closest match."}, {"id": 38, "sec": "Geography", "q": "The Tropical Easterly Jet is associated with:", "opts": ["Western disturbances", "Winter rainfall", "Onset of monsoon", "Retreat of the monsoon"], "key": 2, "src": "knowledge", "exp": "The Tropical Easterly Jet is associated with the onset of the monsoon."}, {"id": 39, "sec": "Geography", "q": "Under Project Cheetah, which National Park has been developed as India’s first cheetah reintroduction site?", "opts": ["Kuno National Park", "Jim Corbett National Park", "Panna National Park", "Pench National Park"], "key": 0, "src": "knowledge", "exp": "Kuno National Park is India's first cheetah reintroduction site under Project Cheetah."}, {"id": 40, "sec": "Geography", "q": "Sikhna Jwhwlao National Park, where seven rescued endangered golden langurs were released in June 2026, is situated in which of the following states?", "opts": ["Bihar", "Meghalaya", "Assam", "West Bengal"], "key": 2, "src": "lecture", "exp": "Sikhna Jwhwlao National Park is in Assam (lecture confirms option C)."}, {"id": 41, "sec": "Geography", "q": "Consider the following statements: 1. 'Permaculture' integrates land, resources, people, and the environment to develop holistic solutions. 2. 'Hydroponics' is the process of rearing, breeding, and harvesting aquatic species in controlled aquatic environments. 3. 'Aquaculture' is the practice of growing plants in a liquid nutrient solution with or without the use of artificial medium. Which of the statements given above is/are CORRECT?", "opts": ["1 only", "1 and 2 only", "2 and 3 only", "1, 2, and 3"], "key": 0, "src": "lecture", "exp": "Only statement 1 is correct. Statements 2 and 3 have the definitions of hydroponics and aquaculture swapped (lecture confirms)."}, {"id": 42, "sec": "Geography", "q": "Consider the following statements for \"Kashmir Saffron\": 1. Kashmir saffron, cultivated and harvested in the Karewa (highland) of Jammu and Kashmir, has been given the Geographical Indications Registry. 2. Its unique characteristics are longer and thicker stigmas, natural deep-red color, high aroma, bitter flavour, chemical-free processing, and high crocin, safranal, and picrocrocin. Select the CORRECT statements.", "opts": ["1 only", "2 only", "Both 1 and 2", "None of these"], "key": 2, "src": "knowledge", "exp": "Kashmir saffron has the GI tag and the listed characteristics (lecture reads out both statements as correct)."}, {"id": 43, "sec": "Geography", "q": "What does the term “marketed surplus” mean in agricultural economics?", "opts": ["The agricultural surplus remaining after exports", "The portion of agricultural output actually sold by farmers", "The total agricultural output produced by farmers", "The agricultural output procured exclusively by the government"], "key": 1, "src": "lecture", "exp": "Marketed surplus is the part of output actually sold by farmers (lecture confirms option B)."}, {"id": 44, "sec": "Geography", "q": "Which of the following pairs of iron ore mines is located in Odisha?", "opts": ["Gurumahisani and Sulaipet", "Bailadila and Dalli-Rajhara", "Kudremukh and Donimalai", "Badampahar and Chandrapur"], "key": 0, "src": "knowledge", "exp": "Gurumahisani and Sulaipet are the Odisha iron ore mines in this pair. Not confirmed in the lecture."}, {"id": 45, "sec": "Geography", "q": "Consider the following statements regarding manganese production and distribution in India: 1. Madhya Pradesh and Odisha are the top producers of manganese in India. 2. In Odisha, the manganese mines are situated in the central region of the iron ore belt. Which of the statements given above is/are correct?", "opts": ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], "key": 0, "src": "knowledge", "exp": "Madhya Pradesh and Odisha are the top manganese producers, so only statement 1 is correct. Not confirmed in the lecture."}, {"id": 46, "sec": "Geography", "q": "Which of the following states are major bauxite producers after Odisha and Jharkhand?", "opts": ["Tamil Nadu, Karnataka and West Bengal", "Punjab, Haryana and Uttar Pradesh", "Gujarat, Chhattisgarh and Maharashtra", "West Bengal, Jharkhand and Assam"], "key": 2, "src": "knowledge", "exp": "Gujarat, Chhattisgarh and Maharashtra are major bauxite producers after Odisha and Jharkhand. Not confirmed in the lecture."}, {"id": 47, "sec": "Geography", "q": "Which region in Gujarat is known for bauxite deposits?", "opts": ["Gandhinagar", "Jamnagar", "Mehsana", "Patan"], "key": 1, "src": "knowledge", "exp": "Jamnagar (Saurashtra) is known for bauxite. Not confirmed in the lecture."}, {"id": 48, "sec": "Geography", "q": "Which of the following pair of state and mica-producing district is correctly matched?", "opts": ["Andhra Pradesh – Nellore", "Madhya Pradesh – Tumakuru", "Rajasthan – Khetri", "Jharkhand – Jaduguda"], "key": 0, "src": "lecture", "exp": "Nellore (Andhra Pradesh) is the mica district in this pair (lecture confirms option A)."}, {"id": 49, "sec": "Geography", "q": "Which of the given combinations correctly indicates the major oilfields of Assam?", "opts": ["Naharkatiya and Moran", "Kosamba and Nawagam", "Giridih and Karanpura", "Jaduguda and Koderma"], "key": 0, "src": "lecture", "exp": "Naharkatiya and Moran are major oilfields of Assam (lecture confirms option A)."}, {"id": 50, "sec": "Geography", "q": "The historic Industrial Policy Resolution of 1956 classified India's industrial sector into how many distinct schedules based on ownership and state control?", "opts": ["One", "Two", "Three", "Four"], "key": 2, "src": "knowledge", "exp": "The 1956 Industrial Policy Resolution divided industries into three schedules."}, {"id": 51, "sec": "Geography", "q": "Which regions in India remain under-industrialized despite having rich natural resources like minerals?", "opts": ["Punjab and Haryana", "Odisha and Jharkhand", "Kerala and Goa", "Himachal Pradesh and Uttarakhand"], "key": 1, "src": "lecture", "exp": "Odisha and Jharkhand are the under-industrialised mineral-rich regions (lecture confirms option B)."}, {"id": 52, "sec": "Geography", "q": "With reference to the iron and steel industry, consider the following statements: 1. Large iron and steel industries are generally regarded as consumer industry. 2. Pig iron is produced by smelting iron ore in a blast furnace. 3. Small-scale steel industries are located closer to markets due to scrap metal. 4. Kryvyi Rih and Donetsk are important steel centers in Ukraine. Which statements are CORRECT?", "opts": ["1, 2 and 3 only", "2, 3 and 4 only", "1 and 4 only", "3 and 4 only"], "key": 1, "src": "lecture", "exp": "Statement 1 is wrong (iron and steel is a basic industry). Statements 2, 3 and 4 are correct (lecture confirms option B)."}, {"id": 53, "sec": "Geography", "q": "Which processing industry traditionally relies on animal hides and skins as its principal raw material?", "opts": ["Pulp manufacturing", "Synthetic textiles production", "Leather production", "Softwood industries"], "key": 2, "src": "knowledge", "exp": "Leather production uses animal hides and skins as its main raw material."}, {"id": 54, "sec": "Geography", "q": "Which of the following is the main reason for the location of IT industries in Bangalore?", "opts": ["Availability of coal", "Skilled labor and infrastructure", "Fertile land", "Proximity to ports"], "key": 1, "src": "lecture", "exp": "IT industries in Bangalore depend on skilled labour and infrastructure (lecture confirms option B)."}, {"id": 55, "sec": "Geography", "q": "Which country has historically denied India overland transit access to Afghanistan, thereby increasing the importance of Chabahar Port?", "opts": ["Iran", "Pakistan", "China", "Turkmenistan"], "key": 1, "src": "knowledge", "exp": "Pakistan has denied India overland transit to Afghanistan, which raises the importance of Chabahar. Lecture mentions Pakistan here, but check its option label against the PDF."}, {"id": 56, "sec": "Geography", "q": "Chabahar Port’s development is often viewed as an example of:", "opts": ["Antarctic governance", "Space militarization", "Geopolitics connectivity", "Arctic diplomacy"], "key": 2, "src": "knowledge", "exp": "Chabahar is an example of geopolitical connectivity."}, {"id": 57, "sec": "Geography", "q": "Which of the following correctly describes a stage of the Demographic Transition Theory?", "opts": ["In the first stage, high birth rates and low death rates lead to rapid growth", "In the third stage, high death rates keep the population stable", "The first stage is marked by high birth and death rates, resulting in low net population growth", "The third stage sees a rise in death rate due to ageing population and famine"], "key": 2, "src": "lecture", "exp": "Stage 1 has high birth and high death rates, so growth is low (lecture confirms the description)."}, {"id": 58, "sec": "Geography", "q": "Fill in the blank: The '2011 Census' was the ___ national census of India.", "opts": ["15th", "16th", "13th", "14th"], "key": 0, "src": "knowledge", "exp": "Census 2011 was the 15th national census."}, {"id": 59, "sec": "Geography", "q": "Which of the following states recorded the lowest population growth rate?", "opts": ["Kerala", "Tamil Nadu", "Nagaland", "Punjab"], "key": 2, "src": "knowledge", "exp": "Nagaland recorded the lowest decadal population growth in 2001-2011."}, {"id": 60, "sec": "Geography", "q": "Assertion (A): Barring the North-Eastern States and J&K, population density is nearly uniform in all the states of India. Reason (R): Population density is affected by historical, cultural, economic and geographical reasons. Which is CORRECT?", "opts": ["A is correct, and R is the correct explanation of A", "A is correct, but R is not an appropriate explanation of A", "A is correct, but R is incorrect", "A is incorrect, but R is correct"], "key": 3, "src": "lecture", "exp": "Density is non-uniform, so A is wrong. R is correct, and the lecture confirms option D."}, {"id": 61, "sec": "Geography", "q": "Which of the following State–population pair (0–6 age group) is correctly matched as per Census of India 2011?", "opts": ["Uttar Pradesh – 25.7 million", "Bihar – 12.5 million", "Maharashtra – 16.6 million", "Madhya Pradesh – 10.5 million"], "key": 3, "src": "lecture", "exp": "Madhya Pradesh is the only correctly matched 0-6 age group pair (lecture confirms option D)."}, {"id": 62, "sec": "Geography", "q": "Which state has the highest sex ratio as per Census 2011?", "opts": ["Tamil Nadu", "Kerala", "Chhattisgarh", "Himachal Pradesh"], "key": 1, "src": "knowledge", "exp": "Kerala has the highest sex ratio in Census 2011."}, {"id": 63, "sec": "Geography", "q": "Which state had the lowest literacy rate as per Census 2011?", "opts": ["Arunachal Pradesh", "Uttar Pradesh", "Bihar", "Rajasthan"], "key": 2, "src": "knowledge", "exp": "Bihar had the lowest literacy rate in Census 2011."}, {"id": 64, "sec": "Geography", "q": "As per the 2011 Census, what was the approximate percentage of the urban population in India?", "opts": ["26.61%", "31.16%", "42.62%", "36.21%"], "key": 1, "src": "knowledge", "exp": "Urban population was about 31.16% in Census 2011."}, {"id": 65, "sec": "Geography", "q": "Which of the following statements accurately reflects urbanisation trends in India as per Census 2011?", "opts": ["India’s urbanisation level reached over 50% by 2011.", "Urban population in India declined in the last two decades.", "Urban population increased significantly in the 20th century.", "India’s urbanisation rate is higher than most developed nations."], "key": 2, "src": "knowledge", "exp": "Urbanisation in 2011 was about 31%, which is below 50%. Option C is the one that fits. Not confirmed in the lecture."}, {"id": 66, "sec": "Geography", "q": "According to the Census 2011 data, which state recorded the highest combined female workforce participation rate?", "opts": ["Himachal Pradesh", "Nagaland", "Arunachal Pradesh", "Manipur"], "key": 0, "src": "lecture", "exp": "Himachal Pradesh had the highest combined female workforce participation (lecture confirms option A)."}, {"id": 67, "sec": "Geography", "q": "As per the Census of India 2011, which of the following State/UT–urban total Workforce Participation Rate (WPR) pairs is correctly matched?", "opts": ["Mizoram – 40.98%", "Andhra Pradesh – 45.41%", "Tripura – 38.00%", "Tamil Nadu – 47.90%"], "key": null, "src": "pending", "exp": "Key not confirmed from the lecture or notes. Excluded from scoring until verified."}, {"id": 68, "sec": "Geography", "q": "Which of the following transport modes carries the highest volume of goods globally?", "opts": ["Railways", "Roadways", "Shipping", "Airways"], "key": 2, "src": "lecture", "exp": "Shipping carries the highest volume of goods globally (lecture confirms option C)."}, {"id": 69, "sec": "Geography", "q": "Which National Waterway in India includes the Champakara and Udyogmandal canals?", "opts": ["National Waterway-2", "National Waterway-3", "National Waterway-4", "National Waterway-5"], "key": 1, "src": "knowledge", "exp": "Champakara and Udyogmandal canals are in National Waterway-3."}, {"id": 70, "sec": "Geography", "q": "Consider the following statements about National Waterway 4 (NW-4): 1. It includes specified stretches of the Godavari and Krishna rivers. 2. It includes the Kakinada–Puducherry stretch of canals. Which of the statements given above is/are correct?", "opts": ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], "key": 2, "src": "lecture", "exp": "NW-4 includes the Godavari and Krishna stretches and the Kakinada-Puducherry canals, so both statements are correct (lecture confirms option C)."}, {"id": 71, "sec": "Geography", "q": "Which of the following corridors is designed to integrate the North-East with national and global markets?", "opts": ["Bharatmala Corridor", "National Logistics Corridor", "North-East Economic Corridor", "Himalayan Industrial Belt"], "key": 2, "src": "knowledge", "exp": "The North-East Economic Corridor integrates the North-East with national and global markets."}];
-const SETS = {
-  full:{name:'Full CPO mock',desc:'All 71 questions, History + Geography.',qs:Q.map((_,i)=>i),min:45},
-  hist:{name:'History only',desc:'History questions only.',qs:Q.map((q,i)=>q.sec==='History'?i:-1).filter(i=>i>=0),min:20},
-  geo:{name:'Geography only',desc:'Geography questions only.',qs:Q.map((q,i)=>q.sec==='Geography'?i:-1).filter(i=>i>=0),min:30},
-  rand:{name:'Random CGL-style mock',desc:'25 random questions, new mix every time.',qs:null,n:25,min:15},
-  rev:{name:'Wrong + skipped mock',desc:'Only questions you got wrong or skipped in your last attempt.',qs:null,min:15},
-  prand:{name:'Practice: 25 random',desc:'25 random, Check Answer after each question.',qs:null,n:25,min:15,practice:true},
-  prev:{name:'Practice: wrong answers',desc:'Your wrong/skipped questions with Check Answer.',qs:null,min:15,practice:true}
-};
+const app = document.getElementById('app');
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2,'0');
-const LS = { get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}, set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}, del:k=>{try{localStorage.removeItem(k)}catch(e){}} };
+const fmt = s => pad(s/60|0)+':'+pad(s%60);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS = { get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}, set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}, del:k=>{try{localStorage.removeItem(k)}catch(e){}} };
+const el = (html,cls) => { const d=document.createElement('div'); d.innerHTML=html; d.className=cls||''; return d };
+const btn = (t,fn,cls) => { const b=document.createElement('button'); b.textContent=t; if(cls) b.className=cls; b.onclick=fn; return b };
+const shuf = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a };
+const ALL = Q.map((_,i)=>i);
+const idxSec = s => ALL.filter(i=>Q[i].sec===s);
+const wrongIdx = () => LS.get('cpo_wrong',[]).map(n=>n-1).filter(i=>i>=0&&i<Q.length);
+const SEC_NAME = {hist:'History',geo:'Geography'};
 
 /* ---------- backend (Supabase, same project as OWS app) ---------- */
 const API='https://ibqupiuxjmidqzexbmjr.supabase.co/rest/v1',KEY='sb_publishable_LpuOeSy5v4EzB5KAAoMtmA__6ZFPGa3';
 let OWN=LS.get('cpo_owner',null);
 if(!OWN||OWN.length<16){OWN=Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>b.toString(16).padStart(2,'0')).join('');LS.set('cpo_owner',OWN)}
 async function api(path,o={}){const r=await fetch(API+path,{method:o.method||'GET',headers:Object.assign({apikey:KEY,'x-owner-key':OWN,'Content-Type':'application/json'},o.prefer?{Prefer:o.prefer}:{}),body:o.body?JSON.stringify(o.body):undefined});if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();return t?JSON.parse(t):null}
-function setSync(m){const e=$('sync');if(e)e.textContent=m}
 async function sendAttempt(p){await api('/attempts',{method:'POST',prefer:'resolution=ignore-duplicates,return=minimal',body:p.att});await api('/attempt_answers?attempt_id=eq.'+p.att.id,{method:'DELETE'});for(let i=0;i<p.ans.length;i+=100)await api('/attempt_answers',{method:'POST',prefer:'return=minimal',body:p.ans.slice(i,i+100)})}
+function setSync(m){const e=$('sync');if(e)e.textContent=m}
 async function flushQueue(){for(const p of LS.get('cpo_pending',[]).slice()){try{await sendAttempt(p);LS.set('cpo_pending',LS.get('cpo_pending',[]).filter(x=>x.att.id!==p.att.id));setSync('Saved to backend')}catch(e){setSync('Backend save failed, will retry ('+e.message+')');break}}}
 
-/* ---------- home ---------- */
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function saveName(){LS.set('cpo_name',$('cname').value.trim())}
-function syncBox(){
-  $('sync-box').innerHTML=`<p class="note">Sync code (copy to restore history on another device):</p>
-  <input type="text" value="${esc(OWN)}" readonly onclick="this.select()" style="max-width:100%">
-  <div><button class="btn alt" onclick="copyCode()">Copy sync code</button></div>
-  <p class="note">Paste code from another device:</p>
-  <input type="text" id="pastecode" placeholder="Paste sync code"> <button class="btn alt" onclick="restoreCode()">Restore</button>`;
-}
-function copyCode(){try{navigator.clipboard.writeText(OWN);alert('Sync code copied.')}catch(e){alert(OWN)}}
-function restoreCode(){const v=($('pastecode').value||'').trim();if(!/^[0-9a-f]{40}$/.test(v)){alert('Code galat hai (40 hex characters chahiye).');return}LS.set('cpo_owner',v);OWN=v;alert('Sync code set ho gaya.');syncBox();flushQueue()}
-function renderHome(){
-  $('cname').value=LS.get('cpo_name','')||'';
-  syncBox();
-  const sv = LS.get('cpo_state',null);
-  $('resume').innerHTML = sv && !sv.done ? `<div class="card" style="background:#fff8e1"><b>Unfinished test: ${SETS[sv.set].name}</b><br><button class="btn grn" onclick="resumeTest()">Resume</button> <button class="btn alt" onclick="discardTest()">Discard</button></div>` : '';
-  const last = LS.get('cpo_wrong',[]);
-  $('sets').innerHTML = Object.entries(SETS).map(([k,s])=>{
-    const n = s.qs ? s.qs.length : (s.n || last.length);
-    const dis = (k==='rev'||k==='prev') && !last.length;
-    return `<div class="set"><h3>${s.name}${s.practice?' <span class="tag kn">Practice</span>':''}</h3><div class="note">${s.desc}</div><div class="note">${n} questions · ${s.min} min</div>
-      <button class="btn" ${dis?'disabled':''} onclick="startTest('${k}')">${dis?'No wrong answers yet':'Start'}</button></div>`;
-  }).join('');
-  const h = LS.get('cpo_attempts',[]);
-  $('hist').innerHTML = h.length ? '<table><tr><th>Date</th><th>Test</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Skipped</th></tr>'+h.map((a,i)=>({a,i})).slice(-10).reverse().map(({a,i})=>`<tr class="clk" onclick="openAttempt(${i})"><td>${esc(a.date)}</td><td>${esc(a.name||a.set)}</td><td>${a.score}</td><td>${a.c}</td><td>${a.w}</td><td>${a.s}</td></tr>`).join('')+'</table>' : '<div class="note">No attempts yet.</div>';
-}
+/* ---------- state ---------- */
+let T=null, timer=null, RES=null;
+const SECS = {full:'Full CPO mock',hist:'History only',geo:'Geography only',rand:'Random 25 mock',cgl:'CPO Exam Mode',rev:'Wrong + skipped mock',prand:'Practice: 25 random',prev:'Practice: wrong answers'};
+function saveLive(){ if(T&&!T.done) LS.set('cpo_live',T) }
 
-function buildSet(k){
-  if(k==='rand'||k==='prand') return shuffle(Q.map((_,i)=>i)).slice(0,SETS[k].n);
-  if(k==='rev'||k==='prev') return LS.get('cpo_wrong',[]).map(id=>id-1);
-  return SETS[k].qs.slice();
-}
-function startTest(k){
-  const qs = buildSet(k);
-  if(!qs.length){alert('Is mock ke liye question nahi mile.');return}
-  S = {set:k, practice:!!SETS[k].practice, qs, st:qs.map(()=>({ans:null,mark:false,vis:false,checked:false})), cur:0, left:SETS[k].min*60, started:Date.now(), done:false};
-  LS.set('cpo_state', S); begin();
-}
-function resumeTest(){ S = LS.get('cpo_state',null); if(!S) return; begin(); }
-function discardTest(){ LS.del('cpo_state'); renderHome(); }
-
-/* ---------- exam ---------- */
-let S=null, tid=null, submitted=false;
-function begin(){
-  $('home').classList.add('hide'); $('result').classList.add('hide'); $('exam').classList.remove('hide');
-  submitted=false; buildSecTabs(); show(S.cur);
-  clearInterval(tid); tid=setInterval(tick,1000); tick();
-}
-function tick(){
-  $('clock').textContent = `${pad(Math.floor(S.left/60))}:${pad(S.left%60)}`;
-  if(S.left<=0){ clearInterval(tid); finish(true); return; }
-  S.left--; if(S.left%5===0) LS.set('cpo_state',S);
-}
-function buildSecTabs(){
-  const hasH = S.qs.some(i=>Q[i].sec==='History'), hasG = S.qs.some(i=>Q[i].sec==='Geography');
-  $('secTabs').innerHTML = (hasH?'<button onclick="jumpSec(\'History\')">History</button>':'')+(hasG?'<button onclick="jumpSec(\'Geography\')">Geography</button>':'');
-}
-function jumpSec(sec){ const idx=S.qs.findIndex(i=>Q[i].sec===sec); if(idx>=0) show(idx); }
-function show(p){
-  S.cur=p; S.st[p].vis=true; const qi=S.qs[p], q=Q[qi], s=S.st[p];
-  const locked = S.practice && s.checked;
-  $('qno').textContent = `Question ${qi+1} of ${Q.length} (${p+1}/${S.qs.length} in this test)`;
-  $('qsec').textContent = q.sec;
-  $('qtext').textContent = q.q;
-  $('opts').innerHTML = q.opts.map((o,k)=>{
-    let c='opt '+(s.ans===k?'sel ':'')+(locked?'lock ':'');
-    if(locked){ if(k===q.key) c+=' right'; else if(s.ans===k) c+=' wrong'; }
-    return `<label class="${c}" ${locked?'':`onclick="pick(${k})"`}><input type="radio" name="o" ${s.ans===k?'checked':''} ${locked?'disabled':''}><span class="l">${'ABCD'[k]}.</span><span>${esc(o)}</span></label>`;
-  }).join('');
-  $('chk').classList.toggle('hide', !S.practice);
-  $('fb').innerHTML = !locked ? '' : (q.key===null ? '<div class="fb none">Key pending (not scored)</div>' : s.ans===null ? '<div class="fb bad">Aapne option select nahi kiya. Sahi: '+'ABCD'[q.key]+'</div>' : s.ans===q.key ? '<div class="fb ok">Sahi jawab</div>' : '<div class="fb bad">Galat jawab. Sahi: '+'ABCD'[q.key]+'</div>') + (q.exp?`<div class="note">${esc(q.exp)}</div>`:'');
-  drawPal(); LS.set('cpo_state',S);
-}
-function pick(k){ if(S.practice && S.st[S.cur].checked) return; S.st[S.cur].ans=k; show(S.cur); }
-function checkAns(){ if(S.st[S.cur].ans===null){alert('Pehle option select karo.')} S.st[S.cur].checked=true; show(S.cur); }
-function clearResp(){ if(S.practice && S.st[S.cur].checked) return; S.st[S.cur].ans=null; show(S.cur); }
-function markNext(){ S.st[S.cur].mark=true; nextQ(); }
-function nextQ(){ if(S.cur<S.qs.length-1) show(S.cur+1); else show(S.cur); }
-function prevQ(){ if(S.cur>0) show(S.cur-1); }
-function jumpTo(p){ show(p); }
-function drawPal(){
-  $('pal').innerHTML = S.qs.map((qi,p)=>{
-    const s=S.st[p]; let c='';
-    if(s.ans!==null && s.mark) c='amk'; else if(s.mark) c='mk'; else if(s.ans!==null) c='ans'; else if(s.vis) c='nv';
-    return `<button class="${c} ${p===S.cur?'cur':''}" onclick="jumpTo(${p})">${qi+1}</button>`;
-  }).join('');
-  const a=S.st.filter(s=>s.ans!==null).length, m=S.st.filter(s=>s.mark).length, nv=S.st.filter(s=>!s.vis).length;
-  $('counts').innerHTML = `Answered: <b>${a}</b> · Marked: <b>${m}</b> · Not answered: <b>${S.qs.length-a}</b> · Not visited: <b>${nv}</b>`;
-}
-function confirmSubmit(){ if(confirm('Submit test?')) finish(false); }
-function exitHome(){ clearInterval(tid); S=S&&S.done?S:S; $('exam').classList.add('hide'); $('result').classList.add('hide'); $('home').classList.remove('hide'); renderHome(); }
-
-/* ---------- result ---------- */
-function buildReview(items){
-  return items.map(({qi,a})=>{
-    const q=Q[qi]; let cls='skip', msg='Not attempted';
-    if(q.key===null){ msg='Key pending (not scored)'; }
-    else if(a===null){}
-    else if(a===q.key){ cls='ok'; msg='Correct (+2)'; }
-    else { cls='bad'; msg='Wrong (-0.50)'; }
-    const tag = q.src==='lecture'?'<span class="tag lec">Key: lecture</span>':q.src==='knowledge'?'<span class="tag kn">Key: general knowledge, verify</span>':'<span class="tag pen">Key pending</span>';
-    return `<div class="rev ${cls}"><b>Q${qi+1}. ${esc(q.q)}</b> ${tag}<br>
-      ${q.opts.map((o,k)=>`<div class="opt ${q.key===k?'right':(a===k&&a!==q.key?'wrong':'')}" style="cursor:default"><span class="l">${'ABCD'[k]}.</span><span>${esc(o)}</span></div>`).join('')}
-      <div class="note"><b>${msg}.</b> ${esc(q.exp)}</div></div>`;
-  }).join('');
-}
-function summaryHTML(o){
-  return `<div class="big">${o.score} / ${o.max}</div>
-    <p>${o.auto?'Time up. ':''}${o.name?esc(o.name)+' · ':''}${esc(o.set)}. Correct: <b>${o.c}</b> · Wrong: <b>${o.w}</b> · Skipped: <b>${o.s}</b>${o.pend?' · Pending (not scored): <b>'+o.pend+'</b>':''}</p>
-    <table><tr><th>Section</th><th>Score</th></tr>
-    <tr><td>History</td><td>${o.sec.History} / ${o.secMax.History}</td></tr>
-    <tr><td>Geography</td><td>${o.sec.Geography} / ${o.secMax.Geography}</td></tr></table>
-    ${o.time!=null?`<p class="note">Time used: ${o.time} min.</p>`:''}
-    <p class="note">Marking: +2 correct, -0.50 wrong, 0 skipped.</p>`;
-}
-function finish(auto){
-  if(submitted) return; submitted=true; clearInterval(tid);
-  let c=0,w=0,s=0,score=0,pend=0; const wrong=[];
-  const secS={History:0,Geography:0}, secMax={History:0,Geography:0};
-  const items=S.qs.map((qi,p)=>({qi,a:S.st[p].ans}));
-  items.forEach(({qi,a})=>{
-    const q=Q[qi];
-    if(q.key===null){ pend++; return; }
-    secMax[q.sec]+=2;
-    if(a===null){ s++; wrong.push(qi+1); return; }
-    if(a===q.key){ c++; score+=2; secS[q.sec]+=2; }
-    else { w++; score-=0.5; secS[q.sec]-=0.5; wrong.push(qi+1); }
-  });
-  const max = secMax.History+secMax.Geography;
-  const time = Math.round((Date.now()-S.started)/60000);
-  const name = LS.get('cpo_name','');
-  const when = new Date().toLocaleString('en-IN');
-  const sc = score.toFixed(2)+' / '+max;
-  const h = LS.get('cpo_attempts',[]);
-  h.push({date:when, name, set:SETS[S.set].name, score:sc, c, w, s, items:items.map(({qi,a})=>({qi,a}))});
-  LS.set('cpo_attempts',h.slice(-50));
-  LS.set('cpo_wrong', wrong);
-  S.done=true; LS.del('cpo_state');
-  $('exam').classList.add('hide'); $('result').classList.remove('hide');
-  $('summary').innerHTML = summaryHTML({auto,name,set:SETS[S.set].name,score:score.toFixed(2),max,c,w,s,pend,sec:{History:secS.History.toFixed(2),Geography:secS.Geography.toFixed(2)},secMax,time})+'<p class="note" id="sync">Saving to backend...</p>';
-  $('review').innerHTML = buildReview(items);
-  $('wrongmock').classList.toggle('hide', !wrong.length);
-  const att={id:crypto.randomUUID(),owner_key:OWN,kind:'cpo',mode:S.set==='rev'||S.set==='prev'?'wrong':(S.practice?'practice':'mock'),title:SETS[S.set].name,started_at:new Date(S.started).toISOString(),submitted_at:new Date().toISOString(),duration_sec:Math.round((Date.now()-S.started)/1000),total:S.qs.length,right_n:c,wrong_n:w,skipped_n:s,score};
-  const ans=items.map(({qi,a},p)=>{const q=Q[qi];return{attempt_id:att.id,owner_key:OWN,qid:'cpo|'+(qi+1),q:{w:q.q,sec:q.sec,opts:q.opts,key:q.key},chosen:a,status:(a===null||q.key===null)?'skipped':(a===q.key?'right':'wrong'),time_sec:null}});
-  LS.set('cpo_pending',LS.get('cpo_pending',[]).concat([{att,ans}]));
+function home(){
+  clearInterval(timer); document.body.classList.remove('cbt'); app.innerHTML='';
+  app.append(el(`<h1>SSC CPO Mock – History &amp; Geography</h1><div class="m">+2 correct · −0.50 wrong · 0 skipped · 71 questions · 45 min full mock</div><div class="m">Unofficial practice mock built from the Parmar SSC CPO question set and lecture. Not affiliated with SSC.</div>`,'card'));
+  const nm=el(`<h2>Candidate</h2><input type="text" id="cname" placeholder="Candidate name" value="${esc(LS.get('cpo_name',''))}"><div class="m">Name result aur history mein dikhega.</div>`,'card');
+  nm.querySelector('#cname').onchange=e=>LS.set('cpo_name',e.target.value.trim());
+  app.append(nm);
+  const sy=el(`<h2>Sync code</h2><div class="m">Ye code dusre device par paste karo to history wapas aa jayegi.</div><input type="text" value="${esc(OWN)}" readonly onclick="this.select()" style="max-width:100%"><div class="m"><span id="sync">${LS.get('cpo_last_sync','')}</span></div>`,'card');
+  const cp=btn('Copy sync code',()=>{try{navigator.clipboard.writeText(OWN);alert('Sync code copied.')}catch(e){alert(OWN)}});
+  const pi=document.createElement('input');pi.type='text';pi.placeholder='Paste sync code';pi.style.maxWidth='340px';
+  const rs=btn('Restore',()=>{const v=(pi.value||'').trim();if(!/^[0-9a-f]{40}$/.test(v)){alert('Code galat hai (40 hex characters).');return}LS.set('cpo_owner',v);OWN=v;alert('Sync code set ho gaya.');home();flushQueue()});
+  const r=el('','row');r.append(cp);sy.append(r,el('<div class="m">Dusre device ka code:</div>'),pi,el('','row'));sy.lastChild.append(rs);app.append(sy);
+  const lv=LS.get('cpo_live',null);
+  if(lv&&!lv.done){const c=el('<h2>Unfinished test</h2>','card');c.append(btn('Resume '+lv.name,()=>{T=lv;if(Date.now()>=T.end){submit();return}run()},'pri'),btn('Discard',()=>{LS.del('cpo_live');home()}));app.append(c)}
+  const ex=el(`<h2>SSC CPO Exam Mode</h2><div class="m">25 Qs · 15 min · History + Geography mix</div>`,'card');
+  ex.append(btn('Start CPO Exam Mode',examIntro,'pri'));app.append(ex);
+  const sets=el('<h2>Core sets</h2>','card'),g=el('','row');
+  g.append(btn('Full CPO mock (71 Q · 45 min)',()=>start('full')),btn('History only (26 Q)',()=>start('hist')),btn('Geography only (45 Q)',()=>start('geo')));
+  sets.append(g);app.append(sets);
+  const rnd=el('<h2>Random mock</h2><div class="m">25 random questions, har baar naya mix.</div>','card');rnd.append(btn('Start Random Mock',()=>start('rand'),'pri'));app.append(rnd);
+  const pr=el('<h2>Practice</h2><div class="m">Check Answer dabane par turant sahi/galat dikhega, options lock ho jayenge.</div>','card');
+  pr.append(btn('Practice 25 random',()=>start('prand')));const w=wrongIdx();
+  pr.append(btn('Practice wrong answers'+(w.length?' ('+w.length+')':''),()=>start('prev'),'' ));pr.lastChild.disabled=!w.length;app.append(pr);
+  const rv=el(`<h2>Revision</h2><div class="m">${w.length} galat / chhode questions saved is browser mein.</div>`,'card');
+  const rb=btn('Wrong + skipped mock',()=>start('rev'),'pri');rb.disabled=!w.length;rv.append(rb);app.append(rv);
+  const h=LS.get('cpo_attempts',[]);
+  const hc=el('<h2>My attempts</h2><div class="m">Row par tap karo to review khulega.</div>','card');
+  if(h.length){const t=document.createElement('table');t.innerHTML='<tr><th>Date</th><th>Name</th><th>Test</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Skipped</th></tr>';
+    h.map((a,i)=>({a,i})).slice(-20).reverse().forEach(({a,i})=>{const tr=document.createElement('tr');tr.className='clk';tr.onclick=()=>openAttempt(i);tr.innerHTML=`<td>${esc(a.date)}</td><td>${esc(a.name||'')}</td><td>${esc(a.set)}</td><td>${esc(a.score)}</td><td>${a.c}</td><td>${a.w}</td><td>${a.s}</td>`;t.append(tr)});hc.append(t)}
+  else hc.append(el('<div class="m">Abhi koi attempt nahi.</div>'));
+  app.append(hc);
+  app.append(el('<div class="m" style="text-align:center;margin:20px 0">Unofficial · not affiliated with SSC</div>'));
   flushQueue();
   window.scrollTo(0,0);
 }
+
+function examIntro(){
+  clearInterval(timer); document.body.classList.remove('cbt'); app.innerHTML='';
+  app.append(el(`<h1>Instructions</h1><ol>
+    <li>25 questions, 50 marks, 15 minutes (CPO Exam Mode).</li>
+    <li>Correct +2, wrong −0.50, unattempted 0.</li>
+    <li>Timer khatam hote hi test apne aap submit hoga.</li>
+    <li><b>Save &amp; Next</b>: aage badhne ke liye. <b>Mark for Review &amp; Next</b>: baad mein dekhne ke liye.</li>
+    <li>Marked question mein answer chuna hai to wo count hoga.</li></ol>
+    <div class="m">Note: asli CPO exam mein History, Geography aur dusre topics bhi hote hain. Ye sirf History + Geography ka practice hai.</div>`,'card'));
+  const r=el('','row');
+  r.append(btn('‹ Back',home),btn('I am ready to begin',()=>{begin('CPO Exam Mode',shuf(ALL).slice(0,25),'cgl',15,false)},'pri'));
+  app.append(r);window.scrollTo(0,0);
+}
+
+function start(key){
+  let items, name=SECS[key], min=15, practice=false;
+  if(key==='full'){items=ALL.slice();min=45}
+  else if(key==='hist'){items=idxSec('History');min=20}
+  else if(key==='geo'){items=idxSec('Geography');min=30}
+  else if(key==='rand'){items=shuf(ALL).slice(0,25)}
+  else if(key==='prand'){items=shuf(ALL).slice(0,25);practice=true}
+  else if(key==='rev'){items=wrongIdx()}
+  else if(key==='prev'){items=wrongIdx();practice=true}
+  if(!items||!items.length){alert('Is mock ke liye question nahi mile.');return}
+  begin(name,items,key,min,practice);
+}
+
+function begin(name,items,set,min,practice){
+  const n=items.length;
+  T={name,set,practice,items,ans:Array(n).fill(null),mk:Array(n).fill(false),vis:Array(n).fill(false),chk:Array(n).fill(false),cur:0,end:Date.now()+min*60000,t0:Date.now(),done:false,min};
+  saveLive(); run(); window.scrollTo(0,0);
+}
+
+function run(){
+  clearInterval(timer);
+  if(Date.now()>=T.end){submit();return}
+  draw();
+  timer=setInterval(()=>{const s=Math.max(0,Math.ceil((T.end-Date.now())/1000));const e=$('tm');if(e)e.textContent=fmt(s);if(s<=0){clearInterval(timer);submit()}},500);
+}
+
+const state = k => { const a=T.ans[k]!==null; return T.mk[k]?(a?'ra':'r'):a?'a':T.vis[k]?'n':'' };
+const counts = () => { const c={'':0,n:0,a:0,r:0,ra:0}; T.items.forEach((_,k)=>c[state(k)]++); return c };
+const NAMES = [['a','Answered'],['n','Not Answered'],['','Not Visited'],['r','Marked for Review'],['ra','Answered & Marked']];
+function go(n){ T.cur=Math.max(0,Math.min(T.items.length-1,n)); saveLive(); draw(); window.scrollTo(0,0) }
+function save(mark){ const i=T.cur; T.mk[i]=mark; go(i+1) }
+function checkAns(){ const i=T.cur; T.chk[i]=true; saveLive(); draw() }
+
+function draw(){
+  const i=T.cur, qi=T.items[i], x=Q[qi], N=T.items.length;
+  T.vis[i]=true; saveLive(); document.body.classList.add('cbt'); app.innerHTML='';
+  app.append(el('<b>SSC CPO CBT Mock · History &amp; Geography</b><span>Unofficial · not affiliated with SSC</span>','hd'));
+  app.append(el(`<span class="tab">${esc(T.set==='cgl'||T.set==='rand'||T.set==='prand'||T.set==='rev'||T.set==='prev'?'Mixed':T.name)}</span><b>Time Left: <span id="tm">${fmt(Math.max(0,Math.ceil((T.end-Date.now())/1000)))}</span></b>`,'sec'));
+  const w=el('','wrap'), main=el(''), side=el('','side');
+  main.append(el(`<span>Question No. ${qi+1} (${i+1}/${N})</span><span><span style="color:#2e9e45">+2.0</span> / <span style="color:#d9452f">−0.50</span></span>`,'qh'));
+  const body=el(`<p style="margin-top:0"><b>${esc(x.sec)}</b></p><p>${esc(x.q)}</p>`,'qb');
+  const locked = T.practice && T.chk[i];
+  const sel = T.ans[i];
+  x.opts.forEach((o,k)=>{
+    const l=document.createElement('label');l.className='rad';
+    const r=document.createElement('input');r.type='radio';r.name='o';r.checked=sel===k;r.disabled=!!locked;
+    r.onchange=()=>{ T.ans[i]=k; saveLive(); };
+    const t=document.createElement('span');t.textContent=o;
+    if(locked){ l.style.cursor='default'; if(x.key===k) l.classList.add('right'); else if(sel===k) l.classList.add('wrong'); }
+    l.append(r,t);body.append(l);
+  });
+  if(locked){
+    let f;
+    if(x.key===null) f='<div class="fb none">Key pending (not scored)</div>';
+    else if(sel===null) f='<div class="fb bad">Aapne option select nahi kiya. Sahi: '+'ABCD'[x.key]+'</div>';
+    else if(sel===x.key) f='<div class="fb ok">Sahi jawab</div>';
+    else f='<div class="fb bad">Galat jawab. Sahi: '+'ABCD'[x.key]+'</div>';
+    body.append(el(f+(x.exp?`<div class="m">${esc(x.exp)}</div>`:'')));
+  }
+  main.append(body); 
+  const c=counts(), lg=el('','lg');
+  NAMES.forEach(([k,t])=>lg.append(el(`<span class="k ${k}">${c[k]}</span>${t}`)));
+  side.append(lg, el('<b style="display:block;margin-bottom:8px">Question Palette</b>'));
+  const g=el('','pg');
+  T.items.forEach((_,k)=>g.append(btn(String(k+1),()=>go(k),'k '+state(k)+(k===i?' cur':''))));
+  side.append(g); w.append(main,side); app.append(w);
+  const bar=el('','bar');
+  bar.append(btn('Mark for Review & Next',()=>save(true)),btn('Clear Response',()=>{ if(locked) return; T.ans[i]=null; saveLive(); draw() }),btn('Previous',()=>go(i-1)));
+  if(T.practice) bar.append(btn('Check Answer',checkAns,'grn'));
+  bar.append(btn('Save & Next',()=>save(false),'sv'),btn('Submit',confirmSubmit,'sv'));
+  app.append(bar);
+}
+
+function confirmSubmit(){
+  clearInterval(timer);
+  const c=counts(); app.innerHTML=''; document.body.classList.remove('cbt');
+  const d=el(`<h2>Exam Summary</h2><div style="overflow-x:auto"><table class="sm"><tr><th>Questions</th>${NAMES.map(n=>`<th>${n[1]}</th>`).join('')}</tr><tr><td>${T.items.length}</td>${NAMES.map(n=>`<td>${c[n[0]]}</td>`).join('')}</tr></table></div><p>Are you sure you want to submit?</p>`,'card');
+  const r=el('','row');
+  r.append(btn('No, go back',()=>{run()}),btn('Yes, submit',()=>submit(),'pri'));
+  d.append(r);app.append(d);
+}
+
+function score(){
+  let c=0,x=0,u=0,s=0,pend=0; const sec={History:0,Geography:0}, secMax={History:0,Geography:0};
+  T.items.forEach((qi,k)=>{ const q=Q[qi], a=T.ans[k];
+    if(q.key===null){pend++;return}
+    secMax[q.sec]+=2;
+    if(a===null){u++;return}
+    if(a===q.key){c++;sec[q.sec]+=2}else{x++;sec[q.sec]-=0.5}
+  });
+  return {c,x,u,pend,s:c*2-x*0.5,sec,secMax,max:secMax.History+secMax.Geography};
+}
+
+function submit(){
+  if(T.done) return;
+  clearInterval(timer);
+  T.done=true; T.used=Math.round((Math.min(Date.now(),T.end)-T.t0)/1000);
+  const sc=score();
+  const w=new Set(LS.get('cpo_wrong',[]));
+  const items=T.items.map((qi,k)=>({qi,a:T.ans[k]}));
+  items.forEach(({qi,a})=>{const q=Q[qi]; if(q.key===null) return; if(a===q.key) w.delete(qi+1); else w.add(qi+1)});
+  LS.set('cpo_wrong',[...w]);
+  const name=LS.get('cpo_name','');
+  const sStr=sc.s.toFixed(2)+' / '+sc.max;
+  const h=LS.get('cpo_attempts',[]);
+  h.push({date:new Date().toLocaleString('en-IN'),name,set:T.name,score:sStr,c:sc.c,w:sc.x,s:sc.u,max:sc.max,used:T.used,sec:sc.sec,secMax:sc.secMax,items});
+  LS.set('cpo_attempts',h.slice(-50));
+  const att={id:crypto.randomUUID(),owner_key:OWN,kind:'cpo',mode:(T.set==='rev'||T.set==='prev')?'wrong':(T.practice?'practice':'mock'),title:T.name,started_at:new Date(T.t0).toISOString(),submitted_at:new Date().toISOString(),duration_sec:T.used,total:T.items.length,right_n:sc.c,wrong_n:sc.x,skipped_n:sc.u,score:sc.s};
+  const ans=items.map(({qi,a},k)=>{const q=Q[qi];return{attempt_id:att.id,owner_key:OWN,qid:'cpo|'+(qi+1),q:{w:q.q,sec:q.sec,opts:q.opts,key:q.key},chosen:a,status:(a===null||q.key===null)?'skipped':(a===q.key?'right':'wrong'),time_sec:null}});
+  LS.set('cpo_pending',LS.get('cpo_pending',[]).concat([{att,ans}]));
+  LS.del('cpo_live');
+  RES={name:T.name,date:'',who:name,max:sc.max,sStr,c:sc.c,w:sc.x,s:sc.u,used:T.used,sec:sc.sec,secMax:sc.secMax,items,canMock:w.size>0,live:true};
+  flushQueue();
+  result('all'); window.scrollTo(0,0);
+}
+
 function openAttempt(i){
   const a=LS.get('cpo_attempts',[])[i]; if(!a) return;
-  const max=(a.items||[]).reduce((t,{qi})=>t+(Q[qi].key===null?0:2),0);
-  $('home').classList.add('hide'); $('exam').classList.add('hide'); $('result').classList.remove('hide');
-  $('summary').innerHTML = `<p class="note">Saved attempt · ${esc(a.date)}</p><div class="big">${a.score}</div><p>${a.name?esc(a.name)+' · ':''}${esc(a.set)}. Correct: <b>${a.c}</b> · Wrong: <b>${a.w}</b> · Skipped: <b>${a.s}</b></p>`;
-  $('review').innerHTML = a.items ? buildReview(a.items) : '<div class="note">Is attempt ka detail save nahi hua (purana attempt).</div>';
-  $('wrongmock').classList.add('hide');
+  RES={name:a.set,date:a.date,who:a.name||'',max:a.max,sStr:a.score,c:a.c,w:a.w,s:a.s,used:a.used,sec:a.sec,secMax:a.secMax,items:a.items||[],canMock:false,live:false};
+  result('all'); window.scrollTo(0,0);
+}
+
+function result(v){
+  clearInterval(timer); document.body.classList.remove('cbt'); app.innerHTML='';
+  const R=RES, acc=R.c+R.w?Math.round(100*R.c/(R.c+R.w)):0;
+  app.append(el(`<h1>${esc(R.name)}: ${R.sStr}</h1><div>${R.who?esc(R.who)+' · ':''}${R.date?esc(R.date)+' · ':''}<span class="ok">Correct ${R.c}</span> · <span class="bad">Wrong ${R.w}</span> · Skipped ${R.s}<br>Accuracy ${acc}% · Time ${R.used!=null?Math.round(R.used/60)+' min':'—'}</div>
+    <table style="margin-top:8px"><tr><th>Section</th><th>Score</th></tr><tr><td>History</td><td>${R.sec.History.toFixed(2)} / ${R.secMax.History}</td></tr><tr><td>Geography</td><td>${R.sec.Geography.toFixed(2)} / ${R.secMax.Geography}</td></tr></table>`,'card'));
+  const f=el('','row');f.style.marginBottom='12px';
+  [['all','All'],['wrong','Wrong'],['skip','Skipped']].forEach(([k,t])=>f.append(btn(t,()=>result(k),v===k?'pri':'')));
+  f.append(btn('Home',home));
+  if(R.canMock) f.append(btn('Wrong + skipped mock',()=>{RES=null;start('rev')},'warn'));
+  app.append(f);
+  R.items.forEach(({qi,a},k)=>{
+    const q=Q[qi], ok=a===q.key, pend=q.key===null;
+    if(v==='wrong'&&(a===null||ok||pend))return;
+    if(v==='skip'&&a!==null)return;
+    const cls=pend?'skip':a===null?'skip':ok?'ok':'bad';
+    const msg=pend?'Key pending (not scored)':a===null?'Not attempted':ok?'Correct (+2)':'Wrong (-0.50)';
+    const tag=q.src==='lecture'?'<span class="tag lec">Key: lecture</span>':q.src==='knowledge'?'<span class="tag kn">Key: general knowledge, verify</span>':'<span class="tag pen">Key pending</span>';
+    const opts=q.opts.map((o,j)=>`<div class="opt ${q.key===j?'right':(a===j&&!ok?'wrong':'')}"><span><b>${'ABCD'[j]}.</b></span><span>${esc(o)}</span></div>`).join('');
+    app.append(el(`<div class="m">Q${qi+1} · ${esc(q.sec)} ${tag}</div><b>${esc(q.q)}</b>${opts}<div><b class="${cls==='ok'?'ok':cls==='bad'?'bad':''}">${msg}.</b> ${esc(q.exp)}</div>`,'rev '+cls));
+  });
+  app.append(el('','row').appendChild(btn('Back to home',home,'pri')).parentNode);
   window.scrollTo(0,0);
 }
-function wrongMock(){ $('result').classList.add('hide'); startTest('rev'); }
 
-renderHome();
-flushQueue();
+home();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body></html>
