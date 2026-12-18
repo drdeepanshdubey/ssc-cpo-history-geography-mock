@@ -24,7 +24,8 @@ body.cbt{background:#fff}body.cbt #app{max-width:1060px;padding:0 0 110px}
 .hd{background:#2f4f6f;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem}
 .sec{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #ccc;padding:6px 10px;position:sticky;top:0;background:#fff;z-index:3}
 .tab{background:var(--acc);color:#fff;padding:6px 10px;border-radius:3px;font-size:.88rem}
-.wrap{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:800px){.wrap{grid-template-columns:1fr 290px}}
+.wrap{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:800px){.wrap{grid-template-columns:270px 1fr}}
+.zm button{padding:4px 10px;font-weight:bold}.cnt{font-weight:bold}
 .qh{display:flex;justify-content:space-between;padding:8px 12px;border-bottom:1px solid #ccc;font-weight:700;font-size:.9rem}
 .qb{padding:12px}.rad{display:flex;gap:10px;padding:10px 4px;cursor:pointer;align-items:flex-start}.rad input{width:20px;height:20px;margin:1px 0 0;flex:none}
 .side{background:#e8f4fc;border:1px solid #cfe0ec;padding:10px}
@@ -158,7 +159,7 @@ function draw(){
   const i=T.cur, qi=T.items[i], x=Q[qi], N=T.items.length;
   T.vis[i]=true; saveLive(); document.body.classList.add('cbt'); app.innerHTML='';
   app.append(el('<b>SSC CPO CBT Mock · History &amp; Geography</b><span>Unofficial · not affiliated with SSC</span>','hd'));
-  app.append(el(`<span class="tab">${esc(T.set==='cgl'||T.set==='rand'||T.set==='prand'||T.set==='rev'||T.set==='prev'?'Mixed':T.name)}</span><b>Time Left: <span id="tm">${fmt(Math.max(0,Math.ceil((T.end-Date.now())/1000)))}</span></b>`,'sec'));
+  app.append(el(`<span class="tab">${esc(T.set==='cgl'||T.set==='rand'||T.set==='prand'||T.set==='rev'||T.set==='prev'?'Mixed':T.name)}</span><span>Answered: <b class="cnt">${counts().a}</b> / ${N}</span><b>Time Left: <span id="tm">${fmt(Math.max(0,Math.ceil((T.end-Date.now())/1000)))}</span></b>`,'sec'));
   const w=el('','wrap'), main=el(''), side=el('','side');
   main.append(el(`<span>Question No. ${qi+1} (${i+1}/${N})</span><span><span style="color:#2e9e45">+2.0</span> / <span style="color:#d9452f">−0.50</span></span>`,'qh'));
   const body=el(`<p style="margin-top:0"><b>${esc(x.sec)}</b></p><p>${esc(x.q)}</p>`,'qb');
@@ -180,18 +181,20 @@ function draw(){
     else f='<div class="fb bad">Galat jawab. Sahi: '+'ABCD'[x.key]+'</div>';
     body.append(el(f+(x.exp?`<div class="m">${esc(x.exp)}</div>`:'')));
   }
-  main.append(body); 
+  const zm=el('','row zm');zm.append(btn('A−',()=>{T.fs=Math.max(12,(T.fs||16)-2);draw()}),btn('A+',()=>{T.fs=Math.min(26,(T.fs||16)+2);draw()}));
+  body.style.fontSize=(T.fs||16)+'px';
+  main.append(zm,body);
   const c=counts(), lg=el('','lg');
   NAMES.forEach(([k,t])=>lg.append(el(`<span class="k ${k}">${c[k]}</span>${t}`)));
   side.append(lg, el('<b style="display:block;margin-bottom:8px">Question Palette</b>'));
   const g=el('','pg');
   T.items.forEach((_,k)=>g.append(btn(String(k+1),()=>go(k),'k '+state(k)+(k===i?' cur':''))));
-  side.append(g); w.append(main,side); app.append(w);
-  const bar=el('','bar');
+  side.append(g); w.append(side,main); app.append(w);
+  const bar=el('','row');
   bar.append(btn('Mark for Review & Next',()=>save(true)),btn('Clear Response',()=>{ if(locked) return; T.ans[i]=null; saveLive(); draw() }),btn('Previous',()=>go(i-1)));
   if(T.practice) bar.append(btn('Check Answer',checkAns,'grn'));
   bar.append(btn('Save & Next',()=>save(false),'sv'),btn('Submit',confirmSubmit,'sv'));
-  app.append(bar);
+  body.append(bar);
 }
 
 function confirmSubmit(){
