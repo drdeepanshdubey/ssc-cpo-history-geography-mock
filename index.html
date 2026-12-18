@@ -106,6 +106,13 @@ const LS = { get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch
 let S = null;      // active test state
 let tid = null, submitted = false;
 
+const API='https://ibqupiuxjmidqzexbmjr.supabase.co/rest/v1',KEY='sb_publishable_LpuOeSy5v4EzB5KAAoMtmA__6ZFPGa3';
+let OWN=LS.get('cpo_owner',null);
+if(!OWN||OWN.length<16){OWN=Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>b.toString(16).padStart(2,'0')).join('');LS.set('cpo_owner',OWN)}
+async function api(path,o={}){const r=await fetch(API+path,{method:o.method||'GET',headers:Object.assign({apikey:KEY,'x-owner-key':OWN,'Content-Type':'application/json'},o.prefer?{Prefer:o.prefer}:{}),body:o.body?JSON.stringify(o.body):undefined});if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();return t?JSON.parse(t):null}
+function setSync(m){const e=$('sync');if(e)e.textContent=m}
+async function sendAttempt(p){await api('/attempts',{method:'POST',prefer:'resolution=ignore-duplicates,return=minimal',body:p.att});await api('/attempt_answers?attempt_id=eq.'+p.att.id,{method:'DELETE'});for(let i=0;i<p.ans.length;i+=100)await api('/attempt_answers',{method:'POST',prefer:'return=minimal',body:p.ans.slice(i,i+100)})}
+async function flushQueue(){for(const p of LS.get('cpo_pending',[]).slice()){try{await sendAttempt(p);LS.set('cpo_pending',LS.get('cpo_pending',[]).filter(x=>x.att.id!==p.att.id));setSync('Saved to backend')}catch(e){setSync('Backend save failed, will retry ('+e.message+')');break}}}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 function renderHome(){
@@ -202,7 +209,7 @@ function finish(auto){
     <table><tr><th>Section</th><th>Score</th></tr>
     <tr><td>History</td><td>${secS.History.toFixed(2)} / ${secMax.History}</td></tr>
     <tr><td>Geography</td><td>${secS.Geography.toFixed(2)} / ${secMax.Geography}</td></tr></table>
-    <p class="note">Time used: ${used} min. Marking: +2 correct, -0.50 wrong, 0 skipped. Wrong and skipped questions are saved for the Revision test.</p>`;
+    <p class="note" id="sync">Saving to backend...</p><p class="note">Time used: ${used} min. Marking: +2 correct, -0.50 wrong, 0 skipped. Wrong and skipped questions are saved for the Revision test.</p>`;
   $('review').innerHTML = S.qs.map((qi,p)=>{
     const q=Q[qi], a=S.st[p].ans; let cls='skip', msg='Not attempted';
     if(q.key===null){ msg='Key pending (not scored)'; }
@@ -214,10 +221,15 @@ function finish(auto){
       ${q.opts.map((o,k)=>`<div class="opt ${q.key===k?'right':(a===k&&a!==q.key?'wrong':'')}" style="cursor:default"><span class="l">${'ABCD'[k]}.</span><span>${o}</span></div>`).join('')}
       <div class="note"><b>${msg}.</b> ${q.exp}</div></div>`;
   }).join('');
+  const att={id:crypto.randomUUID(),owner_key:OWN,kind:'cpo',mode:S.set==='rev'?'wrong':'mock',title:SETS[S.set].name,started_at:new Date(S.started).toISOString(),submitted_at:new Date().toISOString(),duration_sec:Math.round((Date.now()-S.started)/1000),total:S.qs.length,right_n:c,wrong_n:w,skipped_n:s,score:score};
+  const ans=S.qs.map((qi,p)=>{const q=Q[qi],a=S.st[p].ans;return{attempt_id:att.id,owner_key:OWN,qid:'cpo|'+(qi+1),q:{w:q.q,sec:q.sec,opts:q.opts,key:q.key},chosen:a,status:(a===null||q.key===null)?'skipped':(a===q.key?'right':'wrong'),time_sec:null}});
+  LS.set('cpo_pending',LS.get('cpo_pending',[]).concat([{att,ans}]));
+  flushQueue();
   window.scrollTo(0,0);
 }
 
 renderHome();
+flushQueue();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body></html>
