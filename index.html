@@ -75,7 +75,7 @@ function saveLive(){ if(T&&!T.done) LS.set('cpo_live',T) }
 
 function home(){
   clearInterval(timer); document.body.classList.remove('cbt'); app.innerHTML='';
-  app.append(el(`<h1>SSC CPO Mock – History &amp; Geography</h1><div class="m">+2 correct · −0.50 wrong · 0 skipped · 71 questions · 45 min full mock</div><div class="m">Unofficial practice mock built from the Parmar SSC CPO question set and lecture. Not affiliated with SSC.</div>`,'card'));
+  app.append(el(`<h1>SSC CPO Mock – History &amp; Geography</h1><div class="m">+3 correct · −1 wrong · 0 skipped · 71 questions · 45 min full mock</div><div class="m">Unofficial practice mock built from the Parmar SSC CPO question set and lecture. Not affiliated with SSC.</div>`,'card'));
   const nm=el(`<h2>Candidate</h2><input type="text" id="cname" placeholder="Candidate name" value="${esc(LS.get('cpo_name',''))}"><div class="m">Name result aur history mein dikhega.</div>`,'card');
   nm.querySelector('#cname').onchange=e=>LS.set('cpo_name',e.target.value.trim());
   app.append(nm);
@@ -111,8 +111,8 @@ function home(){
 function examIntro(){
   clearInterval(timer); document.body.classList.remove('cbt'); app.innerHTML='';
   app.append(el(`<h1>Instructions</h1><ol>
-    <li>25 questions, 50 marks, 15 minutes (CPO Exam Mode).</li>
-    <li>Correct +2, wrong −0.50, unattempted 0.</li>
+    <li>25 questions, 75 marks, 15 minutes (CPO Exam Mode).</li>
+    <li>Correct +3, wrong −1, unattempted 0.</li>
     <li>Timer khatam hote hi test apne aap submit hoga.</li>
     <li><b>Save &amp; Next</b>: aage badhne ke liye. <b>Mark for Review &amp; Next</b>: baad mein dekhne ke liye.</li>
     <li>Marked question mein answer chuna hai to wo count hoga.</li></ol>
@@ -161,7 +161,7 @@ function draw(){
   app.append(el('<b>SSC CPO CBT Mock · History &amp; Geography</b><span>Unofficial · not affiliated with SSC</span>','hd'));
   app.append(el(`<span class="tab">${esc(T.set==='cgl'||T.set==='rand'||T.set==='prand'||T.set==='rev'||T.set==='prev'?'Mixed':T.name)}</span><span>Answered: <b class="cnt">${counts().a}</b> / ${N}</span><b>Time Left: <span id="tm">${fmt(Math.max(0,Math.ceil((T.end-Date.now())/1000)))}</span></b>`,'sec'));
   const w=el('','wrap'), main=el(''), side=el('','side');
-  main.append(el(`<span>Question No. ${qi+1} (${i+1}/${N})</span><span><span style="color:#2e9e45">+2.0</span> / <span style="color:#d9452f">−0.50</span></span>`,'qh'));
+  main.append(el(`<span>Question No. ${qi+1} (${i+1}/${N})</span><span><span style="color:#2e9e45">+3.0</span> / <span style="color:#d9452f">−1.00</span></span>`,'qh'));
   const body=el(`<p style="margin-top:0"><b>${esc(x.sec)}</b></p><p>${esc(x.q)}</p>`,'qb');
   const locked = T.practice && T.chk[i];
   const sel = T.ans[i];
@@ -210,11 +210,11 @@ function score(){
   let c=0,x=0,u=0,s=0,pend=0; const sec={History:0,Geography:0}, secMax={History:0,Geography:0};
   T.items.forEach((qi,k)=>{ const q=Q[qi], a=T.ans[k];
     if(q.key===null){pend++;return}
-    secMax[q.sec]+=2;
+    secMax[q.sec]+=3;
     if(a===null){u++;return}
-    if(a===q.key){c++;sec[q.sec]+=2}else{x++;sec[q.sec]-=0.5}
+    if(a===q.key){c++;sec[q.sec]+=3}else{x++;sec[q.sec]-=1}
   });
-  return {c,x,u,pend,s:c*2-x*0.5,sec,secMax,max:secMax.History+secMax.Geography};
+  return {c,x,u,pend,s:c*3-x*1,sec,secMax,max:secMax.History+secMax.Geography};
 }
 
 function submit(){
@@ -261,7 +261,7 @@ function result(v){
     if(v==='wrong'&&(a===null||ok||pend))return;
     if(v==='skip'&&a!==null)return;
     const cls=pend?'skip':a===null?'skip':ok?'ok':'bad';
-    const msg=pend?'Key pending (not scored)':a===null?'Not attempted':ok?'Correct (+2)':'Wrong (-0.50)';
+    const msg=pend?'Key pending (not scored)':a===null?'Not attempted':ok?'Correct (+3)':'Wrong (-1)';
     const tag=q.src==='lecture'?'<span class="tag lec">Key: lecture</span>':q.src==='knowledge'?'<span class="tag kn">Key: general knowledge, verify</span>':'<span class="tag pen">Key pending</span>';
     const opts=q.opts.map((o,j)=>`<div class="opt ${q.key===j?'right':(a===j&&!ok?'wrong':'')}"><span><b>${'ABCD'[j]}.</b></span><span>${esc(o)}</span></div>`).join('');
     app.append(el(`<div class="m">Q${qi+1} · ${esc(q.sec)} ${tag}</div><b>${esc(q.q)}</b>${opts}<div><b class="${cls==='ok'?'ok':cls==='bad'?'bad':''}">${msg}.</b> ${esc(q.exp)}</div>`,'rev '+cls));
