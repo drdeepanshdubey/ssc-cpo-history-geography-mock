@@ -1,22 +1,27 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SSC CPO 2026 · History & Geography · CBT Mock</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme_color" content="#1b3a6b"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest-cpo.json"><link rel="icon" href="icon-192.png">
+<title>SSC CPO History + Geography CBT Mock</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef1f6;color:#1d2433;font-size:15px}
-header{background:#1b3a6b;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+header{background:#1b3a6b;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:5}
 header b{font-size:16px}.timer{background:#fff;color:#1b3a6b;padding:6px 10px;border-radius:6px;font-weight:bold;font-variant-numeric:tabular-nums}
 .wrap{max-width:1100px;margin:0 auto;padding:12px}
-.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:12px}
 .btn{border:0;border-radius:6px;padding:10px 14px;font-size:14px;cursor:pointer;background:#1b3a6b;color:#fff;margin:4px 4px 4px 0}
-.btn.alt{background:#fff;color:#1b3a6b;border:1px solid #1b3a6b}.btn.warn{background:#8a3ffc}.btn.red{background:#c62828}
-.btn:disabled{opacity:.5;cursor:default}
+.btn.alt{background:#fff;color:#1b3a6b;border:1px solid #1b3a6b}.btn.warn{background:#8a3ffc}.btn.red{background:#c62828}.btn.grn{background:#2e7d32}
+.btn:disabled{opacity:.45;cursor:default}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:800px){.grid{grid-template-columns:1fr 1fr}.exam{grid-template-columns:1fr 250px!important}}
 .exam{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:800px){.exam{grid-template-columns:1fr 250px}}
+.set{border:1px solid #cfd6e4;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.set h3{margin:0}.set .note{font-size:13px;color:#56607a}
 .qhead{display:flex;justify-content:space-between;font-size:13px;color:#56607a;margin-bottom:8px;flex-wrap:wrap;gap:4px}
 .qtext{font-size:16px;line-height:1.5;margin:6px 0 14px}
 .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid #cfd6e4;border-radius:8px;padding:10px;margin:7px 0;cursor:pointer}
-.opt.sel{border-color:#1b3a6b;background:#e8f0ff}.opt input{margin-top:3px}
-.opt .l{font-weight:bold;min-width:20px}
+.opt.sel{border-color:#1b3a6b;background:#e8f0ff}.opt input{margin-top:3px}.opt .l{font-weight:bold;min-width:20px}
+.opt.right{border-color:#2e7d32;background:#e7f6e9}.opt.wrong{border-color:#c62828;background:#fdecec}
 .pal{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
 .pal button{border:0;border-radius:5px;padding:7px 0;font-size:12px;cursor:pointer;background:#d9dee9;color:#1d2433}
 .pal button.ans{background:#2e7d32;color:#fff}.pal button.mk{background:#8a3ffc;color:#fff}.pal button.amk{background:#8a3ffc;color:#fff;box-shadow:inset 0 0 0 3px #2e7d32}
@@ -28,29 +33,31 @@ header b{font-size:16px}.timer{background:#fff;color:#1b3a6b;padding:6px 10px;bo
 .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;margin-left:6px}
 .tag.lec{background:#e3f4e5;color:#1e6b28}.tag.kn{background:#fff3da;color:#8a5a00}.tag.pen{background:#eee;color:#555}
 .rev{border-left:4px solid #cfd6e4;padding:8px 12px;margin:10px 0}.rev.ok{border-color:#2e7d32}.rev.bad{border-color:#c62828}.rev.skip{border-color:#8a8a8a}
-.opt.right{border-color:#2e7d32;background:#e7f6e9}.opt.wrong{border-color:#c62828;background:#fdecec}
 table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid #e2e6ee;padding:6px;text-align:left}
-.big{font-size:28px;font-weight:bold}
-.hide{display:none}
+.big{font-size:28px;font-weight:bold}.hide{display:none!important}
 </style></head><body>
-<header><b>SSC CPO 2026 · History & Geography · CBT Mock</b><span class="timer" id="clock">--:--</span></header>
+<header><b>SSC CPO 2026 · History & Geography · CBT Mock</b><span class="timer" id="clock"></span></header>
 <div class="wrap">
 
-<!-- START -->
-<section id="start" class="card">
-<h2 style="margin-top:0">Test instructions</h2>
+<!-- HOME -->
+<section id="home">
+<div class="card">
+<h2 style="margin-top:0">Choose a test</h2>
+<div id="resume"></div>
+<div class="grid" id="sets"></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Attempt history</h3><div id="hist"></div></div>
+<div class="card"><h3 style="margin-top:0">Test instructions</h3>
 <ul class="rules">
-<li>Total questions: <b id="totq"></b> (History 26, Geography 45). Each question has 4 options, exactly one correct unless the question says otherwise.</li>
-<li>Marks: <b>+2</b> for each correct answer, <b>-0.50</b> for each wrong answer, <b>0</b> for unattempted.</li>
-<li>Time: <b>45 minutes</b>. The test auto-submits when time ends.</li>
-<li>Buttons: <b>Save &amp; Next</b>, <b>Mark for Review &amp; Next</b>, <b>Clear Response</b>. Use the palette on the right to jump to any question.</li>
-<li>Colour key: green = answered, purple = marked for review, white = not answered, grey = not visited.</li>
-<li>After submit you get the score, a question-wise review with the correct key, and the source of each key (lecture or general knowledge).</li>
+<li>Each question has 4 options. One is correct unless the question says otherwise.</li>
+<li>Marks: <b>+2</b> correct, <b>-0.50</b> wrong, <b>0</b> skipped.</li>
+<li>Time limit shown on the timer. The test auto-submits at zero.</li>
+<li>Buttons: <b>Save &amp; Next</b>, <b>Mark for Review &amp; Next</b>, <b>Clear Response</b>. Use the palette to jump to any question.</li>
+<li>Palette colours: green = answered, purple = marked for review, white = not answered, grey = not visited.</li>
+<li>A test in progress is saved on this device; reopen the page to resume it.</li>
 </ul>
-<p class="note">Unofficial practice mock built from the Parmar SSC CPO question set and lecture. Not affiliated with SSC. Keys marked "general knowledge" are unverified against the lecture; keys marked "pending" are excluded from the score.</p>
-<label>Name (optional): <input id="nm" style="padding:6px;border:1px solid #cfd6e4;border-radius:5px"></label><br><br>
-<button class="btn" onclick="startTest()">Start test</button>
-<div id="hist" style="margin-top:14px"></div>
+<p class="note">Unofficial practice mock built from the Parmar SSC CPO question set and lecture. Not affiliated with SSC. Keys marked "general knowledge" are unverified against the lecture; keys marked "pending" are not scored.</p>
+</div>
 </section>
 
 <!-- EXAM -->
@@ -64,9 +71,10 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
     <div style="margin-top:12px">
       <button class="btn alt" onclick="clearResp()">Clear Response</button>
       <button class="btn warn" onclick="markNext()">Mark for Review &amp; Next</button>
-      <button class="btn" onclick="saveNext()">Save &amp; Next</button>
+      <button class="btn" onclick="nextQ()">Save &amp; Next</button>
     </div>
-    <div style="margin-top:10px"><button class="btn red" onclick="confirmSubmit()">Submit test</button></div>
+    <div style="margin-top:10px"><button class="btn red" onclick="confirmSubmit()">Submit test</button>
+    <button class="btn alt" onclick="exitHome()">Save &amp; exit</button></div>
   </div>
   <div class="card">
     <div class="pal" id="pal"></div>
@@ -78,115 +86,138 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 <!-- RESULT -->
 <section id="result" class="hide">
 <div class="card" id="summary"></div>
-<div class="card" style="margin-top:12px">
-<h3 style="margin-top:0">Question-wise review</h3>
-<div id="review"></div>
-</div>
-<div style="margin:12px 0"><button class="btn" onclick="location.reload()">Take another test</button></div>
+<div class="card"><h3 style="margin-top:0">Question-wise review</h3><div id="review"></div></div>
+<button class="btn" onclick="exitHome()">Back to home</button>
 </section>
 </div>
 
 <script>
 const Q = [{"id": 1, "sec": "History", "q": "The Indus Valley Civilization was discovered in the year:", "opts": ["1921", "1935", "1901", "1919"], "key": 0, "src": "knowledge", "exp": "Harappa was excavated in 1921 (Daya Ram Sahni), which is when the civilisation was discovered."}, {"id": 2, "sec": "History", "q": "Which material was commonly used for making Harappan seals?", "opts": ["Bronze and copper alloy", "Stone and ivory", "Steatite and faience", "Gold and silver"], "key": 2, "src": "knowledge", "exp": "Harappan seals were mostly made of steatite (soapstone) and faience."}, {"id": 3, "sec": "History", "q": "Which of the following sites is known for the discovery of a dockyard?", "opts": ["Harappa", "Lothal", "Kalibangan", "Mohenjo-Daro"], "key": 1, "src": "lecture", "exp": "Lothal (Gujarat) has the dockyard; the lecture confirms option B."}, {"id": 4, "sec": "History", "q": "The Rig Veda consists of:", "opts": ["Ritualistic formulas", "Hymns in praise of deities", "Treatises on ancient Indian law", "Philosophical discussions"], "key": 1, "src": "knowledge", "exp": "The Rig Veda is a collection of hymns praising deities."}, {"id": 5, "sec": "History", "q": "Which of the following is NOT true about the Political Organisation of the Early Vedic Period?", "opts": ["A group of villages constituted a larger unit called Sabha.", "The leader of a grama was known as the gramani.", "The General assembly of people was called Samiti.", "The Head of the kingdom was called Rajan."], "key": 0, "src": "knowledge", "exp": "Vish, not Sabha, was the group-of-villages unit. Sabha was an assembly; gramani headed a village; Samiti was the general assembly; rajan was the king."}, {"id": 6, "sec": "History", "q": "Which of the following best describes the principal subject matter of the Aranyakas?", "opts": ["Urban administration and civic life", "Forest teachings, ritual symbolism, and philosophical reflection", "Warfare, military tactics, and strategic planning", "Trade, commerce, and economic activities"], "key": 1, "src": "lecture", "exp": "Aranyakas deal with forest teachings, ritual symbolism and philosophical reflection."}, {"id": 7, "sec": "History", "q": "How did Jainism view the varna system and the possibility of social mobility?", "opts": ["It rejected varna completely and promoted only royal authority.", "It accepted varnas but stressed that spiritual progress depends on conduct, not birth.", "Active rejection of gods altered classes.", "Animal rituals fixed your social placement."], "key": 1, "src": "knowledge", "exp": "Jainism accepted varna but held that spiritual status depends on conduct, not birth."}, {"id": 8, "sec": "History", "q": "What was the capital of the Magadha kingdom under Bimbisara?", "opts": ["Pataliputra", "Rajagriha (Rajgir)", "Vaishali", "Champa"], "key": 1, "src": "lecture", "exp": "Bimbisara ruled from Rajagriha; his son Ajatashatru later shifted the capital to Pataliputra."}, {"id": 9, "sec": "History", "q": "Who was the founder of the Satavahana Dynasty?", "opts": ["Gautamiputra Satakarni", "Simuka", "Vashishtaputra Pulamayi", "Krishna"], "key": 1, "src": "lecture", "exp": "Simuka founded the Satavahana dynasty (lecture confirms option B)."}, {"id": 10, "sec": "History", "q": "The 'Qutb Minar' in Delhi was primarily completed by which of the following rulers?", "opts": ["Qutb al-Din Aibak", "Iltutmish", "Firoz Shah Tughlaq", "Alauddin Khalji"], "key": 1, "src": "knowledge", "exp": "Qutb Minar was completed by Iltutmish."}, {"id": 11, "sec": "History", "q": "Who was the reigning monarch of Devagiri at the time of Alauddin Khalji’s invasion?", "opts": ["Ramachandra Dev", "Prataprudra Dev", "Malik Kafur", "Rana Ratan Singh"], "key": 0, "src": "knowledge", "exp": "Ramachandra Dev was the Yadava ruler of Devagiri when Alauddin Khalji invaded."}, {"id": 12, "sec": "History", "q": "Which of the following works by Amir Khusrau provides a contemporary account of the conquests of Alauddin Khalji?", "opts": ["Tughlaq Nama", "Khaza'in-ul-Futuh", "Nuh Sipihr", "Miftah-ul-Futuh"], "key": 1, "src": "lecture", "exp": "Khaza'in-ul-Futuh by Amir Khusrau is the contemporary account of Alauddin Khalji's conquests."}, {"id": 13, "sec": "History", "q": "Who among the following established the Bahmani Kingdom in 1347 AD?", "opts": ["Alauddin Hasan Gangu", "Zafar Khan", "Yusuf Adil Shah", "Malik Ambar"], "key": 0, "src": "lecture", "exp": "Alauddin Hasan Gangu (Bahman Shah) founded the Bahmani kingdom in 1347."}, {"id": 14, "sec": "History", "q": "Sher Shah Suri's administrative reforms included the introduction of a new currency known as:", "opts": ["Tanka", "Jital", "Rupiya", "Mohur"], "key": 2, "src": "lecture", "exp": "Sher Shah introduced the silver rupiya."}, {"id": 15, "sec": "History", "q": "The Mansabdari system, a unique administrative system of the Mughals, primarily dealt with:", "opts": ["Land revenue assessment", "Military and civil administration", "Judicial reforms", "Religious endowments"], "key": 1, "src": "knowledge", "exp": "Mansabdari was the Mughal system of military and civil rank."}, {"id": 16, "sec": "History", "q": "Which celebrated object commissioned during Shah Jahan’s reign is regarded as one of the finest examples of Mughal metalwork?", "opts": ["The Iron Pillar of Delhi", "The Golden Gates of Lahore", "The Peacock Throne", "The Nalanda Bronze Buddha"], "key": 2, "src": "knowledge", "exp": "The Peacock Throne was commissioned by Shah Jahan. The other options are not Mughal metalwork of his reign."}, {"id": 17, "sec": "History", "q": "Which Maratha leader is described as the greatest of all the Peshwas?", "opts": ["Bajirao II", "Bajirao I", "Balaji Vishwanath", "Raghunathrao"], "key": 1, "src": "knowledge", "exp": "Bajirao I is generally regarded as the greatest Peshwa."}, {"id": 18, "sec": "History", "q": "Who led the Barabhai regency during the early phase after Madhavrao’s death?", "opts": ["Nana Phadnavis", "Mahadji Sindhia", "Raghunathrao", "Arthur Wellesley"], "key": 0, "src": "lecture", "exp": "Nana Phadnavis led the Barbhai (Baarbhai) regency after Madhavrao's death."}, {"id": 19, "sec": "History", "q": "Which of the following districts was not ceded by Mir Kasim to the East India Company under the agreement of 1760?", "opts": ["Burdwan", "Midnapur", "Giria", "Chittagong"], "key": 2, "src": "lecture", "exp": "Mir Kasim ceded Burdwan, Midnapur and Chittagong but not Giria (lecture confirms option C)."}, {"id": 20, "sec": "History", "q": "Who was appointed deputy diwan for Bihar under the Dual Government system?", "opts": ["Raja Sitab Roy", "Mohammad Reza Khan", "Jagat Seth", "Mir Jafar"], "key": 0, "src": "lecture", "exp": "Raja Sitab Rai was made deputy diwan of Bihar under Dual Government."}, {"id": 21, "sec": "History", "q": "Which treaty ended the First Anglo-Mysore War and was described as ‘humiliating’ for the English?", "opts": ["Treaty of Mangalore", "Treaty of Seringapatam", "Treaty of Madras", "Treaty of Allahabad"], "key": 2, "src": "lecture", "exp": "Treaty of Madras (1769) ended the First Anglo-Mysore War and was humiliating for the English."}, {"id": 22, "sec": "History", "q": "What immediate event is presented as the spark for the First Anglo-Sikh War?", "opts": ["Annexation of Awadh", "Sikh army crossing the Sutlej", "Death of Ranjit Singh", "Treaty of Gandamak"], "key": 1, "src": "knowledge", "exp": "The Sikh army crossing the Sutlej in December 1845 sparked the First Anglo-Sikh War."}, {"id": 23, "sec": "History", "q": "Which of the following was a key recommendation of Wood’s Despatch regarding the medium of instruction in India?", "opts": ["English medium at all stages", "Vernacular languages at primary level", "Classical languages for higher learning", "Foreign languages for legal studies"], "key": 1, "src": "knowledge", "exp": "Wood's Despatch (1854) recommended vernacular languages for primary education, with English for higher studies."}, {"id": 24, "sec": "History", "q": "Wood’s Despatch led to the establishment of universities in 1857 at which three locations?", "opts": ["Delhi, Lahore, and Agra", "Calcutta, Bombay, and Madras", "Allahabad, Banaras, and Aligarh", "Lucknow, Patna, and Nagpur"], "key": 1, "src": "knowledge", "exp": "Universities were set up in 1857 at Calcutta, Bombay and Madras."}, {"id": 25, "sec": "History", "q": "Who was primarily responsible for the efforts leading to the 'Age of Consent Act, 1891', which raised the marriageable age for girls from 10 to 12 years?", "opts": ["Behramji Merwanji Malabari", "Bal Gangadhar Tilak", "Gopal Krishna Gokhale", "Dadabhai Naoroji"], "key": 0, "src": "knowledge", "exp": "Behramji Malabari campaigned for the Age of Consent Act (1891)."}, {"id": 26, "sec": "History", "q": "How were “Tribal areas” defined under the Government of India Act, 1935?", "opts": ["Areas under princely rule of state", "Territories within British India", "Frontier areas outside British India", "Areas under provincial councils"], "key": 2, "src": "lecture", "exp": "Under the Government of India Act 1935, tribal (frontier) areas were the ones outside British India (lecture confirms option C)."}, {"id": 27, "sec": "Geography", "q": "Which of the following is the largest natural satellite in our solar system, even surpassing the planet Mercury in size?", "opts": ["Titan", "Ganymede", "Callisto", "Triton"], "key": 1, "src": "knowledge", "exp": "Ganymede (Jupiter's moon) is the largest natural satellite, bigger than Mercury."}, {"id": 28, "sec": "Geography", "q": "A planet passing in front of its star causes the star’s observed brightness to decrease by 4%. Assuming a complete transit and ignoring limb darkening, what is the ratio of the planet’s radius to the star’s radius?", "opts": ["0.2", "0.3", "0.4", "0.8"], "key": 0, "src": "lecture", "exp": "Transit depth = (Rp/Rs)^2 = 0.04, so Rp/Rs = 0.2 (lecture: 'simple hai, 0.2')."}, {"id": 29, "sec": "Geography", "q": "Which of the following has the highest Albedo on Earth?", "opts": ["Tropical Rainforests", "Dark Basaltic Rocks", "Fresh Snow", "Ocean Surface"], "key": 2, "src": "knowledge", "exp": "Fresh snow reflects the most sunlight, with albedo around 80-90%."}, {"id": 30, "sec": "Geography", "q": "Which of the following statements about the 'Ionosphere' is correct?", "opts": ["It is the coldest layer of the atmosphere.", "It reflects low-frequency radio waves.", "It is part of the Stratosphere.", "Its temperature decreases rapidly with height here."], "key": 1, "src": "knowledge", "exp": "The ionosphere is ionised, so it reflects low-frequency radio waves."}, {"id": 31, "sec": "Geography", "q": "Which atmospheric component causes the formation of a bright halo around the Sun?", "opts": ["Water droplets in low-level Stratus clouds", "Dust particles in the lower Troposphere", "Ice crystals in high-level Cirrus clouds", "Refracted sunlight through the Mesosphere"], "key": 2, "src": "knowledge", "exp": "A bright halo around the Sun is caused by ice crystals in high clouds such as cirrus."}, {"id": 32, "sec": "Geography", "q": "Which is the correct pair of atmospheric phenomena and their location?", "opts": ["Aurora Borealis - Equatorial zone", "Aurora Australis - Southern polar region", "Airglow - Polar climate zones", "Monsoon winds - Oceanic deep trenches"], "key": 1, "src": "knowledge", "exp": "Aurora Australis occurs in the southern polar region."}, {"id": 33, "sec": "Geography", "q": "The syntaxial bend in the eastern Himalayas is marked by:", "opts": ["Karakoram Pass", "Shipki La", "Namcha Barwa", "Nanga Parbat"], "key": 2, "src": "knowledge", "exp": "Namcha Barwa marks the syntaxial bend in the eastern Himalayas."}, {"id": 34, "sec": "Geography", "q": "Which pass connects the city of Srinagar to Leh?", "opts": ["Nathu La", "Jelep La", "Zoji La", "Shipki La"], "key": 2, "src": "knowledge", "exp": "The Zoji La pass connects Srinagar to Leh on NH-1."}, {"id": 35, "sec": "Geography", "q": "Which of the following states are covered by the Western Ghats? 1. Kerala | 2. Karnataka | 3. Goa | 4. Maharashtra | 5. Gujarat | 6. Tamil Nadu", "opts": ["1, 2, 3, and 4 only", "1, 2, 4, 5, and 6 only", "1, 2, 3, and 6 only", "All of these"], "key": 3, "src": "lecture", "exp": "The Western Ghats cover six states: Gujarat, Maharashtra, Goa, Karnataka, Kerala and Tamil Nadu. Lecture confirms all of these."}, {"id": 36, "sec": "Geography", "q": "Consider the following statements about the Sundarban delta: 1. The Sundarban delta is a featureless plain, formed by the northern rivers, with an average elevation of 50-150 meters. 2. The Majuli island is the largest riverine island located in the Sundarban delta. Which of the statements given is/are CORRECT?", "opts": ["Both 1 and 2", "1 only", "2 only", "Neither 1 nor 2"], "key": 3, "src": "knowledge", "exp": "Statement 1 is wrong (the Sundarban delta is a flat plain at low elevation). Statement 2 is wrong (Majuli is in the Brahmaputra, not the Sundarban)."}, {"id": 37, "sec": "Geography", "q": "Barren Island, India's only active volcano, is situated in:", "opts": ["Car Nicobar", "Little Andaman region", "Lakshadweep", "Great Nicobar"], "key": 1, "src": "knowledge", "exp": "Barren Island lies in the Andaman Sea between Middle and South Andaman. Lecture says option B is the closest match."}, {"id": 38, "sec": "Geography", "q": "The Tropical Easterly Jet is associated with:", "opts": ["Western disturbances", "Winter rainfall", "Onset of monsoon", "Retreat of the monsoon"], "key": 2, "src": "knowledge", "exp": "The Tropical Easterly Jet is associated with the onset of the monsoon."}, {"id": 39, "sec": "Geography", "q": "Under Project Cheetah, which National Park has been developed as India’s first cheetah reintroduction site?", "opts": ["Kuno National Park", "Jim Corbett National Park", "Panna National Park", "Pench National Park"], "key": 0, "src": "knowledge", "exp": "Kuno National Park is India's first cheetah reintroduction site under Project Cheetah."}, {"id": 40, "sec": "Geography", "q": "Sikhna Jwhwlao National Park, where seven rescued endangered golden langurs were released in June 2026, is situated in which of the following states?", "opts": ["Bihar", "Meghalaya", "Assam", "West Bengal"], "key": 2, "src": "lecture", "exp": "Sikhna Jwhwlao National Park is in Assam (lecture confirms option C)."}, {"id": 41, "sec": "Geography", "q": "Consider the following statements: 1. 'Permaculture' integrates land, resources, people, and the environment to develop holistic solutions. 2. 'Hydroponics' is the process of rearing, breeding, and harvesting aquatic species in controlled aquatic environments. 3. 'Aquaculture' is the practice of growing plants in a liquid nutrient solution with or without the use of artificial medium. Which of the statements given above is/are CORRECT?", "opts": ["1 only", "1 and 2 only", "2 and 3 only", "1, 2, and 3"], "key": 0, "src": "lecture", "exp": "Only statement 1 is correct. Statements 2 and 3 have the definitions of hydroponics and aquaculture swapped (lecture confirms)."}, {"id": 42, "sec": "Geography", "q": "Consider the following statements for \"Kashmir Saffron\": 1. Kashmir saffron, cultivated and harvested in the Karewa (highland) of Jammu and Kashmir, has been given the Geographical Indications Registry. 2. Its unique characteristics are longer and thicker stigmas, natural deep-red color, high aroma, bitter flavour, chemical-free processing, and high crocin, safranal, and picrocrocin. Select the CORRECT statements.", "opts": ["1 only", "2 only", "Both 1 and 2", "None of these"], "key": 2, "src": "knowledge", "exp": "Kashmir saffron has the GI tag and the listed characteristics (lecture reads out both statements as correct)."}, {"id": 43, "sec": "Geography", "q": "What does the term “marketed surplus” mean in agricultural economics?", "opts": ["The agricultural surplus remaining after exports", "The portion of agricultural output actually sold by farmers", "The total agricultural output produced by farmers", "The agricultural output procured exclusively by the government"], "key": 1, "src": "lecture", "exp": "Marketed surplus is the part of output actually sold by farmers (lecture confirms option B)."}, {"id": 44, "sec": "Geography", "q": "Which of the following pairs of iron ore mines is located in Odisha?", "opts": ["Gurumahisani and Sulaipet", "Bailadila and Dalli-Rajhara", "Kudremukh and Donimalai", "Badampahar and Chandrapur"], "key": 0, "src": "knowledge", "exp": "Gurumahisani and Sulaipet are the Odisha iron ore mines in this pair. Not confirmed in the lecture."}, {"id": 45, "sec": "Geography", "q": "Consider the following statements regarding manganese production and distribution in India: 1. Madhya Pradesh and Odisha are the top producers of manganese in India. 2. In Odisha, the manganese mines are situated in the central region of the iron ore belt. Which of the statements given above is/are correct?", "opts": ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], "key": 0, "src": "knowledge", "exp": "Madhya Pradesh and Odisha are the top manganese producers, so only statement 1 is correct. Not confirmed in the lecture."}, {"id": 46, "sec": "Geography", "q": "Which of the following states are major bauxite producers after Odisha and Jharkhand?", "opts": ["Tamil Nadu, Karnataka and West Bengal", "Punjab, Haryana and Uttar Pradesh", "Gujarat, Chhattisgarh and Maharashtra", "West Bengal, Jharkhand and Assam"], "key": 2, "src": "knowledge", "exp": "Gujarat, Chhattisgarh and Maharashtra are major bauxite producers after Odisha and Jharkhand. Not confirmed in the lecture."}, {"id": 47, "sec": "Geography", "q": "Which region in Gujarat is known for bauxite deposits?", "opts": ["Gandhinagar", "Jamnagar", "Mehsana", "Patan"], "key": 1, "src": "knowledge", "exp": "Jamnagar (Saurashtra) is known for bauxite. Not confirmed in the lecture."}, {"id": 48, "sec": "Geography", "q": "Which of the following pair of state and mica-producing district is correctly matched?", "opts": ["Andhra Pradesh – Nellore", "Madhya Pradesh – Tumakuru", "Rajasthan – Khetri", "Jharkhand – Jaduguda"], "key": 0, "src": "lecture", "exp": "Nellore (Andhra Pradesh) is the mica district in this pair (lecture confirms option A)."}, {"id": 49, "sec": "Geography", "q": "Which of the given combinations correctly indicates the major oilfields of Assam?", "opts": ["Naharkatiya and Moran", "Kosamba and Nawagam", "Giridih and Karanpura", "Jaduguda and Koderma"], "key": 0, "src": "lecture", "exp": "Naharkatiya and Moran are major oilfields of Assam (lecture confirms option A)."}, {"id": 50, "sec": "Geography", "q": "The historic Industrial Policy Resolution of 1956 classified India's industrial sector into how many distinct schedules based on ownership and state control?", "opts": ["One", "Two", "Three", "Four"], "key": 2, "src": "knowledge", "exp": "The 1956 Industrial Policy Resolution divided industries into three schedules."}, {"id": 51, "sec": "Geography", "q": "Which regions in India remain under-industrialized despite having rich natural resources like minerals?", "opts": ["Punjab and Haryana", "Odisha and Jharkhand", "Kerala and Goa", "Himachal Pradesh and Uttarakhand"], "key": 1, "src": "lecture", "exp": "Odisha and Jharkhand are the under-industrialised mineral-rich regions (lecture confirms option B)."}, {"id": 52, "sec": "Geography", "q": "With reference to the iron and steel industry, consider the following statements: 1. Large iron and steel industries are generally regarded as consumer industry. 2. Pig iron is produced by smelting iron ore in a blast furnace. 3. Small-scale steel industries are located closer to markets due to scrap metal. 4. Kryvyi Rih and Donetsk are important steel centers in Ukraine. Which statements are CORRECT?", "opts": ["1, 2 and 3 only", "2, 3 and 4 only", "1 and 4 only", "3 and 4 only"], "key": 1, "src": "lecture", "exp": "Statement 1 is wrong (iron and steel is a basic industry). Statements 2, 3 and 4 are correct (lecture confirms option B)."}, {"id": 53, "sec": "Geography", "q": "Which processing industry traditionally relies on animal hides and skins as its principal raw material?", "opts": ["Pulp manufacturing", "Synthetic textiles production", "Leather production", "Softwood industries"], "key": 2, "src": "knowledge", "exp": "Leather production uses animal hides and skins as its main raw material."}, {"id": 54, "sec": "Geography", "q": "Which of the following is the main reason for the location of IT industries in Bangalore?", "opts": ["Availability of coal", "Skilled labor and infrastructure", "Fertile land", "Proximity to ports"], "key": 1, "src": "lecture", "exp": "IT industries in Bangalore depend on skilled labour and infrastructure (lecture confirms option B)."}, {"id": 55, "sec": "Geography", "q": "Which country has historically denied India overland transit access to Afghanistan, thereby increasing the importance of Chabahar Port?", "opts": ["Iran", "Pakistan", "China", "Turkmenistan"], "key": 1, "src": "knowledge", "exp": "Pakistan has denied India overland transit to Afghanistan, which raises the importance of Chabahar. Lecture mentions Pakistan here, but check its option label against the PDF."}, {"id": 56, "sec": "Geography", "q": "Chabahar Port’s development is often viewed as an example of:", "opts": ["Antarctic governance", "Space militarization", "Geopolitics connectivity", "Arctic diplomacy"], "key": 2, "src": "knowledge", "exp": "Chabahar is an example of geopolitical connectivity."}, {"id": 57, "sec": "Geography", "q": "Which of the following correctly describes a stage of the Demographic Transition Theory?", "opts": ["In the first stage, high birth rates and low death rates lead to rapid growth", "In the third stage, high death rates keep the population stable", "The first stage is marked by high birth and death rates, resulting in low net population growth", "The third stage sees a rise in death rate due to ageing population and famine"], "key": 2, "src": "lecture", "exp": "Stage 1 has high birth and high death rates, so growth is low (lecture confirms the description)."}, {"id": 58, "sec": "Geography", "q": "Fill in the blank: The '2011 Census' was the ___ national census of India.", "opts": ["15th", "16th", "13th", "14th"], "key": 0, "src": "knowledge", "exp": "Census 2011 was the 15th national census."}, {"id": 59, "sec": "Geography", "q": "Which of the following states recorded the lowest population growth rate?", "opts": ["Kerala", "Tamil Nadu", "Nagaland", "Punjab"], "key": 2, "src": "knowledge", "exp": "Nagaland recorded the lowest decadal population growth in 2001-2011."}, {"id": 60, "sec": "Geography", "q": "Assertion (A): Barring the North-Eastern States and J&K, population density is nearly uniform in all the states of India. Reason (R): Population density is affected by historical, cultural, economic and geographical reasons. Which is CORRECT?", "opts": ["A is correct, and R is the correct explanation of A", "A is correct, but R is not an appropriate explanation of A", "A is correct, but R is incorrect", "A is incorrect, but R is correct"], "key": 3, "src": "lecture", "exp": "Density is non-uniform, so A is wrong. R is correct, and the lecture confirms option D."}, {"id": 61, "sec": "Geography", "q": "Which of the following State–population pair (0–6 age group) is correctly matched as per Census of India 2011?", "opts": ["Uttar Pradesh – 25.7 million", "Bihar – 12.5 million", "Maharashtra – 16.6 million", "Madhya Pradesh – 10.5 million"], "key": 3, "src": "lecture", "exp": "Madhya Pradesh is the only correctly matched 0-6 age group pair (lecture confirms option D)."}, {"id": 62, "sec": "Geography", "q": "Which state has the highest sex ratio as per Census 2011?", "opts": ["Tamil Nadu", "Kerala", "Chhattisgarh", "Himachal Pradesh"], "key": 1, "src": "knowledge", "exp": "Kerala has the highest sex ratio in Census 2011."}, {"id": 63, "sec": "Geography", "q": "Which state had the lowest literacy rate as per Census 2011?", "opts": ["Arunachal Pradesh", "Uttar Pradesh", "Bihar", "Rajasthan"], "key": 2, "src": "knowledge", "exp": "Bihar had the lowest literacy rate in Census 2011."}, {"id": 64, "sec": "Geography", "q": "As per the 2011 Census, what was the approximate percentage of the urban population in India?", "opts": ["26.61%", "31.16%", "42.62%", "36.21%"], "key": 1, "src": "knowledge", "exp": "Urban population was about 31.16% in Census 2011."}, {"id": 65, "sec": "Geography", "q": "Which of the following statements accurately reflects urbanisation trends in India as per Census 2011?", "opts": ["India’s urbanisation level reached over 50% by 2011.", "Urban population in India declined in the last two decades.", "Urban population increased significantly in the 20th century.", "India’s urbanisation rate is higher than most developed nations."], "key": 2, "src": "knowledge", "exp": "Urbanisation in 2011 was about 31%, which is below 50%. Option C is the one that fits. Not confirmed in the lecture."}, {"id": 66, "sec": "Geography", "q": "According to the Census 2011 data, which state recorded the highest combined female workforce participation rate?", "opts": ["Himachal Pradesh", "Nagaland", "Arunachal Pradesh", "Manipur"], "key": 0, "src": "lecture", "exp": "Himachal Pradesh had the highest combined female workforce participation (lecture confirms option A)."}, {"id": 67, "sec": "Geography", "q": "As per the Census of India 2011, which of the following State/UT–urban total Workforce Participation Rate (WPR) pairs is correctly matched?", "opts": ["Mizoram – 40.98%", "Andhra Pradesh – 45.41%", "Tripura – 38.00%", "Tamil Nadu – 47.90%"], "key": null, "src": "pending", "exp": "Key not confirmed from the lecture or notes. Excluded from scoring until verified."}, {"id": 68, "sec": "Geography", "q": "Which of the following transport modes carries the highest volume of goods globally?", "opts": ["Railways", "Roadways", "Shipping", "Airways"], "key": 2, "src": "lecture", "exp": "Shipping carries the highest volume of goods globally (lecture confirms option C)."}, {"id": 69, "sec": "Geography", "q": "Which National Waterway in India includes the Champakara and Udyogmandal canals?", "opts": ["National Waterway-2", "National Waterway-3", "National Waterway-4", "National Waterway-5"], "key": 1, "src": "knowledge", "exp": "Champakara and Udyogmandal canals are in National Waterway-3."}, {"id": 70, "sec": "Geography", "q": "Consider the following statements about National Waterway 4 (NW-4): 1. It includes specified stretches of the Godavari and Krishna rivers. 2. It includes the Kakinada–Puducherry stretch of canals. Which of the statements given above is/are correct?", "opts": ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], "key": 2, "src": "lecture", "exp": "NW-4 includes the Godavari and Krishna stretches and the Kakinada-Puducherry canals, so both statements are correct (lecture confirms option C)."}, {"id": 71, "sec": "Geography", "q": "Which of the following corridors is designed to integrate the North-East with national and global markets?", "opts": ["Bharatmala Corridor", "National Logistics Corridor", "North-East Economic Corridor", "Himalayan Industrial Belt"], "key": 2, "src": "knowledge", "exp": "The North-East Economic Corridor integrates the North-East with national and global markets."}];
-const TOTAL_SEC = 45*60;
-let order = Q.map((_,i)=>i);
-let st = Q.map(()=>({ans:null,mark:false,vis:false}));
-let cur = 0, timeLeft = TOTAL_SEC, tid = null, submitted = false, started = 0;
+const SETS = {
+  full:{name:'Full CPO mock',desc:'All 71 questions, History + Geography, CPO timing.',qs:Q.map((_,i)=>i),min:45},
+  hist:{name:'History only',desc:'26 History questions.',qs:Q.map((q,i)=>q.sec==='History'?i:-1).filter(i=>i>=0),min:20},
+  geo:{name:'Geography only',desc:'45 Geography questions.',qs:Q.map((q,i)=>q.sec==='Geography'?i:-1).filter(i=>i>=0),min:30},
+  rand:{name:'Random 25-question mock',desc:'25 random questions from the full bank, new mix every time.',qs:null,min:15},
+  rev:{name:'Revision: last wrong answers',desc:'Only questions you got wrong or skipped in your last attempt.',qs:null,min:15}
+};
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2,'0');
-document.getElementById('totq').textContent = Q.length;
+const LS = { get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}, set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}, del:k=>{try{localStorage.removeItem(k)}catch(e){}} };
+let S = null;      // active test state
+let tid = null, submitted = false;
 
-function renderHistory(){
-  const h = JSON.parse(localStorage.getItem('cpo_attempts')||'[]');
-  if(!h.length){ $('hist').innerHTML=''; return; }
-  $('hist').innerHTML = '<h3>Previous attempts</h3><table><tr><th>Date</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Skipped</th></tr>' +
-    h.slice(-5).reverse().map(a=>`<tr><td>${a.date}</td><td>${a.score}</td><td>${a.c}</td><td>${a.w}</td><td>${a.s}</td></tr>`).join('') + '</table>';
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function renderHome(){
+  const sv = LS.get('cpo_state',null);
+  $('resume').innerHTML = sv && !sv.done ? `<div class="card" style="background:#fff8e1"><b>Unfinished test: ${SETS[sv.set].name}</b><br><button class="btn grn" onclick="resumeTest()">Resume</button> <button class="btn alt" onclick="discardTest()">Discard</button></div>` : '';
+  const last = LS.get('cpo_wrong',[]);
+  $('sets').innerHTML = Object.entries(SETS).map(([k,s])=>{
+    let n = s.qs ? s.qs.length : (k==='rand'?25:last.length);
+    const dis = k==='rev' && !last.length;
+    return `<div class="set"><h3>${s.name}</h3><div class="note">${s.desc}</div><div class="note">${n} questions · ${s.min} min</div>
+      <button class="btn" ${dis?'disabled':''} onclick="startTest('${k}')">${dis?'No wrong answers yet':'Start'}</button></div>`;
+  }).join('');
+  const h = LS.get('cpo_attempts',[]);
+  $('hist').innerHTML = h.length ? '<table><tr><th>Date</th><th>Test</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Skipped</th></tr>'+h.slice(-10).reverse().map(a=>`<tr><td>${a.date}</td><td>${a.set}</td><td>${a.score}</td><td>${a.c}</td><td>${a.w}</td><td>${a.s}</td></tr>`).join('')+'</table>' : '<div class="note">No attempts yet.</div>';
 }
-renderHistory();
 
-function startTest(){
-  $('start').classList.add('hide'); $('exam').classList.remove('hide');
-  started = Date.now(); timeLeft = TOTAL_SEC;
-  buildSecTabs(); show(0); tick();
-  tid = setInterval(tick,1000);
+function buildSet(k){
+  if(k==='rand') return shuffle(Q.map((_,i)=>i)).slice(0,25);
+  if(k==='rev') return LS.get('cpo_wrong',[]).map(id=>id-1);
+  return SETS[k].qs.slice();
+}
+
+function startTest(k){
+  const qs = buildSet(k);
+  S = {set:k, qs, st:qs.map(()=>({ans:null,mark:false,vis:false})), cur:0, left:SETS[k].min*60, started:Date.now(), done:false};
+  LS.set('cpo_state', S); begin();
+}
+function resumeTest(){ S = LS.get('cpo_state',null); if(!S) return; begin(); }
+function discardTest(){ LS.del('cpo_state'); renderHome(); }
+
+function begin(){
+  $('home').classList.add('hide'); $('result').classList.add('hide'); $('exam').classList.remove('hide');
+  submitted=false; buildSecTabs(); show(S.cur);
+  clearInterval(tid); tid=setInterval(tick,1000); tick();
 }
 function tick(){
-  const m = Math.floor(timeLeft/60), s = timeLeft%60;
-  $('clock').textContent = `${pad(m)}:${pad(s)}`;
-  if(timeLeft<=0){ clearInterval(tid); finish(true); return; }
-  timeLeft--;
+  $('clock').textContent = `${pad(Math.floor(S.left/60))}:${pad(S.left%60)}`;
+  if(S.left<=0){ clearInterval(tid); finish(true); return; }
+  S.left--; if(S.left%5===0) LS.set('cpo_state',S);
 }
 function buildSecTabs(){
-  $('secTabs').innerHTML = `<button class="on" onclick="jumpSec('History')">History (26)</button><button onclick="jumpSec('Geography')">Geography (45)</button>`;
+  const hasH = S.qs.some(i=>Q[i].sec==='History'), hasG = S.qs.some(i=>Q[i].sec==='Geography');
+  $('secTabs').innerHTML = (hasH?'<button onclick="jumpSec(\'History\')">History</button>':'')+(hasG?'<button onclick="jumpSec(\'Geography\')">Geography</button>':'');
 }
-function jumpSec(s){
-  const idx = Q.findIndex(q=>q.sec===s); show(idx);
-  [...$('secTabs').children].forEach(b=>b.classList.toggle('on', b.textContent.startsWith(s)));
-}
-function show(i){
-  cur = i; st[i].vis = true;
-  const q = Q[i];
-  $('qno').textContent = `Question ${q.id} of ${Q.length}`;
+function jumpSec(sec){ const idx=S.qs.findIndex(i=>Q[i].sec===sec); if(idx>=0) show(idx); }
+function show(p){
+  S.cur=p; S.st[p].vis=true; const q=Q[S.qs[p]], s=S.st[p];
+  $('qno').textContent = `Question ${S.qs[p]+1} of ${Q.length} (${p+1}/${S.qs.length} in this test)`;
   $('qsec').textContent = q.sec;
   $('qtext').textContent = q.q;
-  $('opts').innerHTML = q.opts.map((o,k)=>`<label class="opt ${st[i].ans===k?'sel':''}" onclick="pick(${k})"><input type="radio" name="o" ${st[i].ans===k?'checked':''}><span class="l">${'ABCD'[k]}.</span><span>${o}</span></label>`).join('');
-  drawPal();
+  $('opts').innerHTML = q.opts.map((o,k)=>`<label class="opt ${s.ans===k?'sel':''}" onclick="pick(${k})"><input type="radio" name="o" ${s.ans===k?'checked':''}><span class="l">${'ABCD'[k]}.</span><span>${o}</span></label>`).join('');
+  drawPal(); LS.set('cpo_state',S);
 }
-function pick(k){ st[cur].ans = k; st[cur].vis = true; show(cur); }
-function clearResp(){ st[cur].ans = null; show(cur); }
-function markNext(){ st[cur].mark = true; nextQ(); }
-function saveNext(){ nextQ(); }
-function nextQ(){ if(cur < Q.length-1) show(cur+1); else show(cur); }
+function pick(k){ S.st[S.cur].ans=k; show(S.cur); }
+function clearResp(){ S.st[S.cur].ans=null; show(S.cur); }
+function markNext(){ S.st[S.cur].mark=true; nextQ(); }
+function nextQ(){ if(S.cur<S.qs.length-1) show(S.cur+1); else show(S.cur); }
+function jumpTo(p){ show(p); }
 function drawPal(){
-  $('pal').innerHTML = Q.map((q,i)=>{
-    const s = st[i]; let c='nv';
-    if(!s.vis) c=''; 
-    if(s.ans!==null && s.mark) c='amk';
-    else if(s.mark) c='mk';
-    else if(s.ans!==null) c='ans';
-    else if(s.vis) c='nv';
-    return `<button class="${c} ${i===cur?'cur':''}" onclick="jumpTo(${i})">${q.id}</button>`;
+  $('pal').innerHTML = S.qs.map((qi,p)=>{
+    const s=S.st[p]; let c='';
+    if(s.ans!==null && s.mark) c='amk'; else if(s.mark) c='mk'; else if(s.ans!==null) c='ans'; else if(s.vis) c='nv';
+    return `<button class="${c} ${p===S.cur?'cur':''}" onclick="jumpTo(${p})">${qi+1}</button>`;
   }).join('');
-  const a = st.filter(s=>s.ans!==null).length, m = st.filter(s=>s.mark).length;
-  $('counts').innerHTML = `Answered: <b>${a}</b> · Marked: <b>${m}</b> · Not answered: <b>${Q.length-a}</b>`;
+  const a=S.st.filter(s=>s.ans!==null).length, m=S.st.filter(s=>s.mark).length;
+  $('counts').innerHTML = `Answered: <b>${a}</b> · Marked: <b>${m}</b> · Not answered: <b>${S.qs.length-a}</b>`;
 }
-function jumpTo(i){ show(i); const sec=Q[i].sec; [...$('secTabs').children].forEach(b=>b.classList.toggle('on', b.textContent.startsWith(sec))); }
-
 function confirmSubmit(){ if(confirm('Submit the test now?')) finish(false); }
+function exitHome(){ clearInterval(tid); $('exam').classList.add('hide'); $('result').classList.add('hide'); $('home').classList.remove('hide'); renderHome(); }
 
 function finish(auto){
-  if(submitted) return; submitted = true; clearInterval(tid);
-  let c=0,w=0,s=0,score=0; const secScore={History:0,Geography:0}; const secC={History:0,Geography:0};
-  Q.forEach((q,i)=>{
-    const a = st[i].ans;
-    if(q.key===null) return;            // pending: excluded
-    if(a===null){ s++; return; }
-    if(a===q.key){ c++; score+=2; secScore[q.sec]+=2; secC[q.sec]++; }
-    else { w++; score-=0.5; secScore[q.sec]-=0.5; }
+  if(submitted) return; submitted=true; clearInterval(tid);
+  let c=0,w=0,s=0,score=0,pend=0; const wrong=[];
+  const secS={History:0,Geography:0}, secMax={History:0,Geography:0};
+  S.qs.forEach((qi,p)=>{
+    const q=Q[qi], a=S.st[p].ans;
+    if(q.key===null){ pend++; return; }
+    secMax[q.sec]+=2;
+    if(a===null){ s++; wrong.push(qi+1); return; }
+    if(a===q.key){ c++; score+=2; secS[q.sec]+=2; }
+    else { w++; score-=0.5; secS[q.sec]-=0.5; wrong.push(qi+1); }
   });
-  const scored = Q.filter(q=>q.key!==null).length;
-  const max = scored*2;
-  const rec = {date:new Date().toLocaleString('en-IN'), score:score.toFixed(2)+' / '+max, c, w, s};
-  const h = JSON.parse(localStorage.getItem('cpo_attempts')||'[]'); h.push(rec); localStorage.setItem('cpo_attempts', JSON.stringify(h.slice(-30)));
+  const max = S.qs.length-pend ? secMax.History+secMax.Geography : 0;
+  const used = Math.round((Date.now()-S.started)/60000);
+  const h = LS.get('cpo_attempts',[]);
+  h.push({date:new Date().toLocaleString('en-IN'), set:SETS[S.set].name, score:score.toFixed(2)+' / '+max, c, w, s});
+  LS.set('cpo_attempts',h.slice(-50));
+  LS.set('cpo_wrong', wrong);      // revision set = wrong + skipped from this attempt
+  S.done=true; LS.set('cpo_state',S); LS.del('cpo_state');
+  clearInterval(tid);
   $('exam').classList.add('hide'); $('result').classList.remove('hide');
   $('summary').innerHTML = `<div class="big">${score.toFixed(2)} / ${max}</div>
-    <p>${auto?'Time up. ':''}Correct: <b>${c}</b> · Wrong: <b>${w}</b> · Skipped: <b>${s}</b> · Pending (not scored): <b>${Q.length-scored}</b></p>
+    <p>${auto?'Time up. ':''}${SETS[S.set].name}. Correct: <b>${c}</b> · Wrong: <b>${w}</b> · Skipped: <b>${s}</b>${pend?' · Pending (not scored): <b>'+pend+'</b>':''}</p>
     <table><tr><th>Section</th><th>Score</th></tr>
-    <tr><td>History</td><td>${secScore.History.toFixed(2)} / ${Q.filter(q=>q.sec==='History'&&q.key!==null).length*2}</td></tr>
-    <tr><td>Geography</td><td>${secScore.Geography.toFixed(2)} / ${Q.filter(q=>q.sec==='Geography'&&q.key!==null).length*2}</td></tr></table>
-    <p class="note">Time used: ${Math.round((Date.now()-started)/60000)} min. Marking: +2 correct, -0.50 wrong, 0 skipped.</p>`;
-  $('review').innerHTML = Q.map((q,i)=>{
-    const a = st[i].ans; let cls='skip', msg='Not attempted';
-    if(q.key===null){ cls='skip'; msg='Key pending (not scored)'; }
-    else if(a===null){ cls='skip'; msg='Not attempted'; }
+    <tr><td>History</td><td>${secS.History.toFixed(2)} / ${secMax.History}</td></tr>
+    <tr><td>Geography</td><td>${secS.Geography.toFixed(2)} / ${secMax.Geography}</td></tr></table>
+    <p class="note">Time used: ${used} min. Marking: +2 correct, -0.50 wrong, 0 skipped. Wrong and skipped questions are saved for the Revision test.</p>`;
+  $('review').innerHTML = S.qs.map((qi,p)=>{
+    const q=Q[qi], a=S.st[p].ans; let cls='skip', msg='Not attempted';
+    if(q.key===null){ msg='Key pending (not scored)'; }
+    else if(a===null){}
     else if(a===q.key){ cls='ok'; msg='Correct (+2)'; }
     else { cls='bad'; msg='Wrong (-0.50)'; }
     const tag = q.src==='lecture'?'<span class="tag lec">Key: lecture</span>':q.src==='knowledge'?'<span class="tag kn">Key: general knowledge, verify</span>':'<span class="tag pen">Key pending</span>';
-    return `<div class="rev ${cls}"><b>Q${q.id}. ${q.q}</b> ${tag}<br>
+    return `<div class="rev ${cls}"><b>Q${qi+1}. ${q.q}</b> ${tag}<br>
       ${q.opts.map((o,k)=>`<div class="opt ${q.key===k?'right':(a===k&&a!==q.key?'wrong':'')}" style="cursor:default"><span class="l">${'ABCD'[k]}.</span><span>${o}</span></div>`).join('')}
       <div class="note"><b>${msg}.</b> ${q.exp}</div></div>`;
   }).join('');
   window.scrollTo(0,0);
 }
+
+renderHome();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body></html>
