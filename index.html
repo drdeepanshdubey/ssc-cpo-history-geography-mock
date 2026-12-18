@@ -168,7 +168,7 @@ function draw(){
   x.opts.forEach((o,k)=>{
     const l=document.createElement('label');l.className='rad';
     const r=document.createElement('input');r.type='radio';r.name='o';r.checked=sel===k;r.disabled=!!locked;
-    r.onchange=()=>{ T.ans[i]=k; saveLive(); };
+    r.onchange=()=>{ T.ans[i]=k; saveLive(); draw(); };
     const t=document.createElement('span');t.textContent=o;
     if(locked){ l.style.cursor='default'; if(x.key===k) l.classList.add('right'); else if(sel===k) l.classList.add('wrong'); }
     l.append(r,t);body.append(l);
